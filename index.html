@@ -26,25 +26,24 @@
 ═══════════════════════════════════════════════════════ -->
 <nav id="navbar">
   <div class="nav-inner">
-    <a href="#beranda" class="nav-logo">
-      <div class="nav-logo-icon">⚓</div>
-      <div class="nav-logo-text">
-        <span class="brand">POLAIR</span>
-        <span class="sub">Indramayu</span>
-      </div>
-    </a>
+      <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon" style="background: transparent; box-shadow: none; border-radius: 6px; overflow: hidden;">
+              <img src="assets/images/img/logoPolair.png" alt="Logo Korpolairud" style="width: 100%; height: 100%; object-fit: contain;">
+          </div>
+          <div class="nav-logo-text">
+              <span class="brand">POLAIR</span>
+              <span class="sub">INDRAMAYU</span>
+          </div>
+  </a>
 
   <ul class="nav-links">
       <li><a href="#beranda">Beranda</a></li>
       <li><a href="#profil">Profil</a></li>
-      <li><a href="#armada">Armada</a></li>
-      <li><a href="#fasilitas">Fasilitas</a></li>
-      <li><a href="#kegiatan">Kegiatan</a></li>
-      <li><a href="pages/galeri.html">Galeri</a></li>
+      <li><a href="#armada">Alut</a></li>
+      <li><a href="#fasilitas">SarPras</a></li>
       <li><a href="#wilayah">Wilayah</a></li>
       <li><a href="#edukasi">Edukasi</a></li>
       <li><a href="#kontak">Kontak</a></li>
-      <li><a href="pages/pengaduan.html" class="nav-cta">🚨 Lapor Darurat</a></li>
   </ul>
 
     <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -55,14 +54,13 @@
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-    <a href="#beranda">🏠 Beranda</a>
-    <a href="#profil">📋 Profil</a>
-    <a href="#armada">🚢 Armada</a>
-    <a href="#fasilitas">🏗️ Fasilitas</a>
-    <a href="#kegiatan">⚡ Kegiatan</a>
-    <a href="pages/galeri.html">📷 Galeri</a>
-    <a href="#wilayah">🗺️ Wilayah Kerja</a>
-    <a href="#kontak">📞 Kontak</a>
+    <a href="#beranda">Beranda</a>
+    <a href="#profil">Profil</a>
+    <a href="#armada">Armada</a>
+    <a href="#fasilitas">Fasilitas</a>
+    <a href="#edukasi"><i class="fas fa-graduation-cap"></i> Edukasi</a>
+    <a href="#wilayah"> Wilayah Kerja</a>
+    <a href="#kontak">Kontak</a>
     <a href="pages/pengaduan.html" style="color:#f87171;font-weight:700;">🚨 Lapor Darurat</a>
 </div>
 
@@ -123,143 +121,303 @@
 
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="hero-stat-num"><span class="counter" data-target="12">0</span>+</div>
-            <div class="hero-stat-label">Unit Armada</div>
+            <div class="hero-stat-num"><span class="counter" data-target="10">0</span>+</div>
+            <div class="hero-stat-label">Alut dan alsus</div>
           </div>
           <div class="hero-stat">
             <div class="hero-stat-num"><span class="counter" data-target="76">0</span>+</div>
-            <div class="hero-stat-label">Patroli / Tahun</div>
+            <div class="hero-stat-label">Pengabdian</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-num"><span class="counter" data-target="3200">0</span>+</div>
-            <div class="hero-stat-label">Warga Dilayani</div>
+            <div class="hero-stat-num"><span class="counter" data-target="500000">0</span>+</div>
+            <div class="hero-stat-label">Penanganan Masyarakat</div>
           </div>
         </div>
       </div>
 
-      <!-- Right: SVG Ship Illustration -->
+      <!-- Right: Logo Resmi Polri + Enhanced Maritime Command HUD -->
       <div class="hero-visual">
-        <div class="hero-ship-scene">
-          <svg viewBox="0 0 580 400" xmlns="http://www.w3.org/2000/svg">
-            <!-- Ocean surface -->
+        <style>
+          .polri-hud-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+          }
+      
+          /* 1. Aura Inti (Kombinasi Royal Gold + Electric Cyan) */
+          .polri-aura-core {
+            position: absolute;
+            width: 68%;
+            height: 68%;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                rgba(255, 215, 0, 0.34) 0%,
+                rgba(0, 229, 255, 0.26) 42%,
+                rgba(0, 48, 135, 0.12) 68%,
+                transparent 78%);
+            filter: blur(14px);
+            animation: auraBreathe 3.8s ease-in-out infinite;
+          }
+      
+          /* 2. Sapuan Radar Berputar (Conic Sweep) */
+          .polri-radar-sweep {
+            position: absolute;
+            width: 84%;
+            height: 84%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg,
+                rgba(0, 229, 255, 0.28) 0deg,
+                rgba(255, 215, 0, 0.08) 35deg,
+                transparent 95deg,
+                transparent 360deg);
+            mask-image: radial-gradient(circle, transparent 36%, black 38%, black 98%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle, transparent 36%, black 38%, black 98%, transparent 100%);
+            animation: spinCW 7s linear infinite;
+          }
+      
+          /* 3. Gelombang Sonar Memancar Keluar */
+          .polri-sonar-wave {
+            position: absolute;
+            width: 56%;
+            height: 56%;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 229, 255, 0.65);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
+            opacity: 0;
+            animation: sonarExpand 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+          }
+      
+          .polri-sonar-wave.delay {
+            border-color: rgba(255, 215, 0, 0.55);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            animation-delay: 2s;
+          }
+      
+          /* 4. Layer SVG Cincin Kompas & Busur Taktis */
+          .polri-hud-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+          }
+      
+          .hud-spin-cw {
+            transform-origin: 200px 200px;
+            animation: spinCW 32s linear infinite;
+          }
+      
+          .hud-spin-ccw {
+            transform-origin: 200px 200px;
+            animation: spinCCW 18s linear infinite;
+          }
+      
+          .hud-spin-fast {
+            transform-origin: 200px 200px;
+            animation: spinCW 12s linear infinite;
+          }
+      
+          /* 5. Logo Utama Polri dengan Rim Glow Emas & Cyan */
+          .polri-emblem-img {
+            position: relative;
+            z-index: 3;
+            width: 54%;
+            height: 54%;
+            object-fit: contain;
+            filter:
+              drop-shadow(0 0 8px rgba(255, 215, 0, 0.55)) drop-shadow(0 0 22px rgba(0, 229, 255, 0.45)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.85));
+            animation: emblemHover 4.2s ease-in-out infinite;
+          }
+      
+          /* 6. Label Status Kesatuan di Bagian Bawah */
+          .polri-hud-badge {
+            position: absolute;
+            bottom: 3.5%;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(4, 18, 56, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.22), inset 0 0 10px rgba(255, 215, 0, 0.12);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #e0f7ff;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+          }
+      
+          .polri-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #00e5ff;
+            box-shadow: 0 0 8px #00e5ff, 0 0 14px #ffd700;
+            animation: dotBlink 1.6s ease-in-out infinite;
+          }
+      
+          @keyframes spinCW {
+            from {
+              transform: rotate(0deg);
+            }
+      
+            to {
+              transform: rotate(360deg);
+            }
+          }
+      
+          @keyframes spinCCW {
+            from {
+              transform: rotate(360deg);
+            }
+      
+            to {
+              transform: rotate(0deg);
+            }
+          }
+      
+          @keyframes auraBreathe {
+      
+            0%,
+            100% {
+              transform: scale(0.94);
+              opacity: 0.78;
+            }
+      
+            50% {
+              transform: scale(1.08);
+              opacity: 1;
+            }
+          }
+      
+          @keyframes sonarExpand {
+            0% {
+              transform: scale(0.85);
+              opacity: 0.85;
+            }
+      
+            100% {
+              transform: scale(1.68);
+              opacity: 0;
+            }
+          }
+      
+          @keyframes emblemHover {
+      
+            0%,
+            100% {
+              transform: translateY(0px) scale(1);
+            }
+      
+            50% {
+              transform: translateY(-8px) scale(1.03);
+            }
+          }
+      
+          @keyframes dotBlink {
+      
+            0%,
+            100% {
+              opacity: 1;
+              transform: scale(1);
+            }
+      
+            50% {
+              opacity: 0.35;
+              transform: scale(0.75);
+            }
+          }
+        </style>
+      
+        <div class="polri-hud-wrap">
+          <!-- Lapisan Aura & Radar -->
+          <div class="polri-aura-core"></div>
+          <div class="polri-radar-sweep"></div>
+          <div class="polri-sonar-wave"></div>
+          <div class="polri-sonar-wave delay"></div>
+      
+          <!-- Cincin Presisi Kompas & Siku HUD -->
+          <svg class="polri-hud-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#003087;stop-opacity:0.8"/>
-                <stop offset="100%" style="stop-color:#001a5e;stop-opacity:1"/>
+              <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFD700" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#FFA500" stop-opacity="0.1" />
               </linearGradient>
-              <linearGradient id="hullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#003087"/>
-                <stop offset="100%" style="stop-color:#001a5e"/>
+              <linearGradient id="cyanArc" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#0077B6" stop-opacity="0.1" />
               </linearGradient>
-              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#060c1a;stop-opacity:0"/>
-                <stop offset="100%" style="stop-color:#003087;stop-opacity:0.2"/>
-              </linearGradient>
-              <filter id="glow">
-                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
             </defs>
-
-            <!-- Sky / background glow -->
-            <ellipse cx="290" cy="220" rx="280" ry="180" fill="rgba(0,180,216,0.05)"/>
-
-            <!-- Ocean -->
-            <rect x="0" y="260" width="580" height="140" fill="url(#oceanGrad)" rx="4"/>
-            <!-- Wave highlights -->
-            <path d="M0,270 Q70,260 140,270 Q210,280 280,270 Q350,260 420,270 Q490,280 580,270" stroke="rgba(0,180,216,0.4)" stroke-width="1.5" fill="none"/>
-            <path d="M20,285 Q80,277 150,285 Q220,293 290,285 Q360,277 430,285 Q500,293 560,285" stroke="rgba(0,180,216,0.2)" stroke-width="1" fill="none"/>
-
-            <!-- Wake trails -->
-            <path d="M60,280 Q30,295 10,320" stroke="rgba(255,255,255,0.15)" stroke-width="8" fill="none" stroke-linecap="round"/>
-            <path d="M80,275 Q40,295 10,330" stroke="rgba(255,255,255,0.08)" stroke-width="14" fill="none" stroke-linecap="round"/>
-
-            <!-- Hull (main body) -->
-            <path d="M90,250 L490,250 L530,265 L480,285 L100,285 L50,270 Z" fill="url(#hullGrad)" stroke="rgba(0,180,216,0.6)" stroke-width="1.5"/>
-            <!-- Hull stripe -->
-            <path d="M95,254 L485,254 L520,266 L480,270 L100,270 L65,262 Z" fill="rgba(0,180,216,0.15)"/>
-            <!-- Hull highlight line -->
-            <line x1="105" y1="258" x2="475" y2="258" stroke="rgba(0,180,216,0.5)" stroke-width="1"/>
-
-            <!-- Main deck -->
-            <rect x="110" y="210" width="360" height="42" rx="3" fill="#002060" stroke="rgba(0,180,216,0.4)" stroke-width="1"/>
-            <!-- Deck detail lines -->
-            <line x1="120" y1="225" x2="460" y2="225" stroke="rgba(0,180,216,0.2)" stroke-width="1"/>
-            <line x1="120" y1="235" x2="460" y2="235" stroke="rgba(0,180,216,0.1)" stroke-width="1"/>
-
-            <!-- Bridge / cabin -->
-            <rect x="200" y="155" width="180" height="57" rx="4" fill="#003087" stroke="rgba(0,180,216,0.5)" stroke-width="1.5"/>
-            <!-- Bridge windows -->
-            <rect x="215" y="167" width="35" height="25" rx="3" fill="rgba(0,180,216,0.6)" stroke="rgba(0,180,216,0.8)" stroke-width="1"/>
-            <rect x="260" y="167" width="35" height="25" rx="3" fill="rgba(0,180,216,0.7)" stroke="rgba(0,180,216,0.9)" stroke-width="1"/>
-            <rect x="305" y="167" width="35" height="25" rx="3" fill="rgba(0,180,216,0.5)" stroke="rgba(0,180,216,0.8)" stroke-width="1"/>
-            <rect x="350" y="167" width="20" height="25" rx="3" fill="rgba(0,180,216,0.4)" stroke="rgba(0,180,216,0.6)" stroke-width="1"/>
-            <!-- Window glow -->
-            <rect x="215" y="167" width="35" height="25" rx="3" fill="rgba(0,220,255,0.1)" filter="url(#glow)"/>
-
-            <!-- Mast -->
-            <line x1="290" y1="80" x2="290" y2="155" stroke="rgba(200,220,255,0.8)" stroke-width="2.5"/>
-            <!-- Radar circle -->
-            <circle cx="290" cy="80" r="15" fill="none" stroke="rgba(0,180,216,0.6)" stroke-width="1.5" stroke-dasharray="4,2"/>
-            <circle cx="290" cy="80" r="5" fill="rgba(0,180,216,0.8)" filter="url(#glow)"/>
-            <!-- Radar sweep (CSS animated) -->
-            <g class="radar-spinner">
-              <line x1="290" y1="80" x2="305" y2="80" stroke="rgba(0,255,200,0.75)" stroke-width="1.5" stroke-linecap="round"/>
+      
+            <!-- Siku Pengunci Sudut (HUD Frame Brackets) -->
+            <g stroke="rgba(0, 229, 255, 0.5)" stroke-width="1.5" fill="none">
+              <path d="M 32,56 L 32,32 L 56,32" />
+              <path d="M 344,32 L 368,32 L 368,56" />
+              <path d="M 32,344 L 32,368 L 56,368" />
+              <path d="M 344,368 L 368,368 L 368,344" />
             </g>
-
-            <!-- Indonesian Flag on mast -->
-            <rect x="293" y="95" width="28" height="9" rx="1" fill="#CE1126"/>
-            <rect x="293" y="104" width="28" height="9" rx="1" fill="#FFFFFF"/>
-
-            <!-- Crane / boom arm -->
-            <line x1="155" y1="155" x2="155" y2="210" stroke="rgba(150,180,255,0.7)" stroke-width="2"/>
-            <line x1="155" y1="170" x2="195" y2="185" stroke="rgba(150,180,255,0.5)" stroke-width="1.5"/>
-
-            <!-- Funnel / Exhaust -->
-            <rect x="390" y="170" width="30" height="42" rx="3" fill="#001a5e" stroke="rgba(0,180,216,0.4)" stroke-width="1"/>
-            <!-- Smoke -->
-            <ellipse cx="405" cy="162" rx="6" ry="5" fill="rgba(100,120,150,0.3)"/>
-            <ellipse cx="410" cy="148" rx="5" ry="4" fill="rgba(100,120,150,0.2)"/>
-
-            <!-- Bow (front) detail -->
-            <path d="M90,250 L110,210 L110,250 Z" fill="rgba(0,180,216,0.15)"/>
-
-            <!-- Anchor symbol on hull -->
-            <text x="165" y="275" font-family="serif" font-size="16" fill="rgba(0,180,216,0.6)" text-anchor="middle">⚓</text>
-
-            <!-- Life rings -->
-            <circle cx="175" cy="220" r="8" fill="none" stroke="rgba(255,100,100,0.8)" stroke-width="2.5"/>
-            <circle cx="175" cy="220" r="4" fill="rgba(255,255,255,0.2)"/>
-            <circle cx="440" cy="220" r="8" fill="none" stroke="rgba(255,100,100,0.8)" stroke-width="2.5"/>
-            <circle cx="440" cy="220" r="4" fill="rgba(255,255,255,0.2)"/>
-
-            <!-- POLISI text on hull -->
-            <text x="290" y="273" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="rgba(255,255,255,0.8)" text-anchor="middle" letter-spacing="4">POLISI</text>
-
-            <!-- Speed lines / motion -->
-            <path d="M30,268 Q20,268 10,270" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <path d="M30,275 Q15,275 5,278" stroke="rgba(255,255,255,0.2)" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-            <!-- Light/beacon on top -->
-            <circle cx="290" cy="79" r="3" fill="#FFD700" filter="url(#glow)"/>
-
-            <!-- Stars in background -->
-            <circle cx="100" cy="80" r="1.5" fill="rgba(255,255,255,0.5)"/>
-            <circle cx="180" cy="50" r="1" fill="rgba(255,255,255,0.4)"/>
-            <circle cx="420" cy="60" r="1.5" fill="rgba(255,255,255,0.5)"/>
-            <circle cx="510" cy="90" r="1" fill="rgba(255,255,255,0.3)"/>
-            <circle cx="60" cy="110" r="1" fill="rgba(255,255,255,0.4)"/>
-            <circle cx="480" cy="40" r="2" fill="rgba(255,255,255,0.5)"/>
-            <circle cx="350" cy="30" r="1" fill="rgba(255,255,255,0.4)"/>
-            <circle cx="150" cy="30" r="1.5" fill="rgba(255,255,255,0.3)"/>
+      
+            <!-- Penanda Arah Mata Angin Maritim -->
+            <g font-family="'Orbitron', sans-serif" font-size="9" font-weight="700" fill="rgba(0, 229, 255, 0.65)"
+              text-anchor="middle">
+              <text x="200" y="22">N • 000°</text>
+              <text x="380" y="203">E</text>
+              <text x="20" y="203">W</text>
+            </g>
+      
+            <!-- Ring 1: Skala Derajat Putar Searah Jarum Jam -->
+            <g class="hud-spin-cw">
+              <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(0, 229, 255, 0.25)" stroke-width="1"
+                stroke-dasharray="2 10" />
+              <circle cx="200" cy="200" r="162" fill="none" stroke="rgba(255, 215, 0, 0.22)" stroke-width="1"
+                stroke-dasharray="18 14 4 14" />
+              <!-- 4 Titik Satelit di Ring Luar -->
+              <circle cx="200" cy="32" r="3" fill="#00E5FF" />
+              <circle cx="200" cy="368" r="3" fill="#FFD700" />
+              <circle cx="32" cy="200" r="2.5" fill="#00E5FF" />
+              <circle cx="368" cy="200" r="2.5" fill="#00E5FF" />
+            </g>
+      
+            <!-- Ring 2: Busur Energi Emas & Cyan Putar Berlawanan -->
+            <g class="hud-spin-ccw">
+              <circle cx="200" cy="200" r="144" fill="none" stroke="url(#goldArc)" stroke-width="2.5"
+                stroke-dasharray="110 340" stroke-linecap="round" />
+              <circle cx="200" cy="200" r="144" fill="none" stroke="url(#cyanArc)" stroke-width="2.5"
+                stroke-dasharray="110 340" stroke-dashoffset="225" stroke-linecap="round" />
+            </g>
+      
+            <!-- Ring 3: Cincin Inti Tipis di Dekat Perisai -->
+            <g class="hud-spin-fast">
+              <circle cx="200" cy="200" r="124" fill="none" stroke="rgba(0, 229, 255, 0.4)" stroke-width="1.2"
+                stroke-dasharray="45 35 10 35" />
+            </g>
           </svg>
-
-          <!-- Animated radar ping -->
-          <div class="hero-ping" style="width:40px;height:40px;border:2px solid rgba(0,180,216,0.5);top:22%;left:48%;"></div>
-        </div>
+      
+          <!-- Gambar Logo Polri PNG -->
+          <img src="assets/images/img/logoPolri.png" alt="Lambang Tribrata Kepolisian Negara Republik Indonesia"
+            class="polri-emblem-img" />
+      
+          <!-- Badge Identitas -->
+          <div class="polri-hud-badge">
+            <span class="polri-live-dot"></span>
+            <span>Polisi Republik Indonesia</span>
       </div>
-    </div>
-
+      </div>
+      </div> <!-- 1. Tutup .polri-hud-wrap -->
+      </div> <!-- 2. Tutup .hero-visual -->
+      </div>
+      
+        
     <!-- Feature cards -->
     <div class="features-row reveal">
       <div class="feature-card">
@@ -296,18 +454,20 @@
     <div class="profil-grid">
       <!-- Left: Sejarah -->
       <div class="profil-text reveal-left">
-        <div class="section-badge" style="margin-bottom:1.25rem;">📜 Sejarah</div>
-        <p>
-          Satuan Polisi Air (POLAIR) Polres Indramayu merupakan satuan fungsi Kepolisian Negara Republik Indonesia yang bertugas di wilayah perairan. Terbentuk seiring perkembangan kepolisian daerah untuk memenuhi kebutuhan pengamanan wilayah maritim Kabupaten Indramayu.
-        </p>
-        <p>
-          Kabupaten Indramayu memiliki garis pantai sepanjang ±147 km yang membentang dari timur ke barat, berbatasan langsung dengan Laut Jawa. Wilayah ini menjadi jalur vital pelayaran dan perikanan yang membutuhkan pengawasan intensif dari aparat kepolisian.
-        </p>
-        <div class="profil-highlight">
+        <div class="section-badge" style="margin-bottom:1.25rem;"> Sejarah</div>
+        <div id="publicSejarahText">
+          <p>
+            Satuan Polisi Air (POLAIR) Polres Indramayu merupakan satuan fungsi Kepolisian Negara Republik Indonesia yang bertugas di wilayah perairan. Terbentuk seiring perkembangan kepolisian daerah untuk memenuhi kebutuhan pengamanan wilayah maritim Kabupaten Indramayu.
+          </p>
+          <p>
+            Kabupaten Indramayu memiliki garis pantai sepanjang ±147 km yang membentang dari timur ke barat, berbatasan langsung dengan Laut Jawa. Wilayah ini menjadi jalur vital pelayaran dan perikanan yang membutuhkan pengawasan intensif dari aparat kepolisian.
+          </p>
+        </div>
+        <div class="profil-highlight" id="publicQuote">
           "POLAIR Indramayu berkomitmen untuk menjadi garda terdepan dalam menjaga keamanan, ketertiban, dan kesejahteraan masyarakat perairan Indramayu."
         </div>
-        <p>
-          Dengan armada modern dan personel terlatih, POLAIR Indramayu terus berinovasi dalam memberikan pelayanan terbaik kepada masyarakat pesisir dan pelaut yang beroperasi di wilayah perairan Indramayu.
+        <p id="publicSejarahBottom">
+          Dengan Alut Dan Asus modern dan personel terlatih, POLAIR Indramayu terus berinovasi dalam memberikan pelayanan terbaik kepada masyarakat pesisir dan pelaut yang beroperasi di wilayah perairan Indramayu.
         </p>
       </div>
 
@@ -315,21 +475,21 @@
       <div class="reveal-right">
         <!-- Visi Misi Tabs -->
         <div class="visi-misi-tabs">
-          <button class="tab-btn active" data-tab="visi">🎯 Visi</button>
-          <button class="tab-btn" data-tab="misi">🚀 Misi</button>
-          <button class="tab-btn" data-tab="nilai">💎 Nilai</button>
+          <button class="tab-btn active" data-tab="visi"> Visi</button>
+          <button class="tab-btn" data-tab="misi"> Misi</button>
+          <button class="tab-btn" data-tab="nilai"> Nilai</button>
         </div>
 
         <div id="tab-visi" class="tab-content active">
           <p><strong style="color:var(--accent)">Visi POLAIR Indramayu:</strong></p>
-          <p>
+          <p id="publicVisiText">
             "Terwujudnya Satuan Polisi Air Polres Indramayu yang Profesional, Modern, Terpercaya, dan Berwibawa dalam Mewujudkan Keamanan di Wilayah Perairan Indramayu guna Mendukung Pembangunan Daerah."
           </p>
         </div>
 
         <div id="tab-misi" class="tab-content">
           <p><strong style="color:var(--accent)">Misi POLAIR Indramayu:</strong></p>
-          <ul class="misi-list">
+          <ul class="misi-list" id="publicMisiList">
             <li>Melaksanakan patroli rutin di seluruh wilayah perairan Indramayu</li>
             <li>Menegakkan hukum di perairan secara tegas, adil, dan manusiawi</li>
             <li>Meningkatkan kapasitas SDM personel yang profesional dan berintegritas</li>
@@ -342,55 +502,49 @@
 
         <div id="tab-nilai" class="tab-content">
           <p><strong style="color:var(--accent)">Nilai-Nilai Inti:</strong></p>
-          <ul class="misi-list">
-            <li>🛡️ <strong>Integritas</strong> — Jujur, berani, dan bertanggung jawab dalam setiap tindakan</li>
-            <li>⚖️ <strong>Profesionalisme</strong> — Kompeten, handal, dan terlatih dalam tugas kepolisian</li>
-            <li>🤝 <strong>Kemanusiaan</strong> — Menjunjung hak asasi dan melayani dengan tulus</li>
-            <li>🌊 <strong>Kepedulian</strong> — Peduli terhadap keselamatan masyarakat perairan</li>
-            <li>🏅 <strong>Sinergi</strong> — Bekerja sama lintas instansi demi keamanan bersama</li>
+          <ul class="misi-list" id="publicNilaiList">
+            <li> <strong>Integritas</strong> — Jujur, berani, dan bertanggung jawab dalam setiap tindakan</li>
+            <li> <strong>Profesionalisme</strong> — Kompeten, handal, dan terlatih dalam tugas kepolisian</li>
+            <li> <strong>Kemanusiaan</strong> — Menjunjung hak asasi dan melayani dengan tulus</li>
+            <li> <strong>Kepedulian</strong> — Peduli terhadap keselamatan masyarakat perairan</li>
+            <li> <strong>Sinergi</strong> — Bekerja sama lintas instansi demi keamanan bersama</li>
           </ul>
         </div>
 
         <!-- Tugas & Fungsi -->
-        <div class="section-badge" style="margin:2rem 0 1rem;">⚡ Tugas & Fungsi</div>
-        <div class="tugfung-grid">
+        <div class="section-badge" style="margin:2rem 0 1rem;"> Tugas & Fungsi</div>
+        <div class="tugfung-grid" id="publicTugfungGrid">
           <div class="tugfung-item">
-            <div class="tugfung-icon">🚢</div>
             <div>
               <h4>Patroli Perairan</h4>
               <p>Patroli rutin di seluruh wilayah perairan untuk menjaga keamanan dan ketertiban</p>
             </div>
           </div>
           <div class="tugfung-item">
-            <div class="tugfung-icon">🚨</div>
             <div>
               <h4>Penegakan Hukum</h4>
               <p>Menindak pelanggaran hukum di wilayah perairan dan jalur pelayaran</p>
             </div>
           </div>
           <div class="tugfung-item">
-            <div class="tugfung-icon">🆘</div>
             <div>
               <h4>SAR Perairan</h4>
               <p>Operasi pencarian dan penyelamatan korban kecelakaan di laut</p>
             </div>
           </div>
           <div class="tugfung-item">
-            <div class="tugfung-icon">🎓</div>
             <div>
               <h4>Sosialisasi</h4>
               <p>Edukasi keselamatan pelayaran kepada nelayan dan masyarakat pesisir</p>
             </div>
           </div>
           <div class="tugfung-item">
-            <div class="tugfung-icon">🔍</div>
             <div>
               <h4>Penyelidikan</h4>
               <p>Penyelidikan kasus kejahatan dan kecelakaan di wilayah perairan</p>
             </div>
           </div>
           <div class="tugfung-item">
-            <div class="tugfung-icon">🤝</div>
             <div>
               <h4>Kemitraan</h4>
               <p>Koordinasi lintas instansi: TNI AL, KPLP, Basarnas, dan Dishub</p>
@@ -399,375 +553,382 @@
         </div>
       </div>
     </div>
-
-    <!-- Struktur Organisasi -->
-    <div class="org-chart reveal" style="margin-top:5rem;">
-      <p class="org-title">🏛️ Struktur Organisasi</p>
-      <div class="org-tree" id="orgTreeContainer">
-        <!-- Loader akan diganti oleh JavaScript -->
-        <div style="text-align:center; padding:40px; color:var(--text-muted);">
-          <i class="fas fa-spinner fa-spin" style="font-size:1.5rem; margin-bottom:10px;"></i>
-          <p>Memuat struktur organisasi...</p>
-        </div>
-      </div>
-    </div>
-  </div>
+</div> 
 </section>
+   
 
 
 <!-- ══════════════════════════════════════════════════════
-     3. ARMADA / KAPAL
+     3. ARMADA / ALUT SATPOLAIR
 ═══════════════════════════════════════════════════════ -->
 <section id="armada" class="section">
   <div class="container">
     <div class="section-header reveal">
-      <div class="section-badge">🚢 Armada Kami</div>
-      <h2 class="section-title">Kapal & Armada POLAIR</h2>
-      <p class="section-subtitle">Armada modern yang siap beroperasi 24/7 untuk menjaga keamanan perairan Indramayu.</p>
+      <div class="section-badge">Alut</div>
+      <h2 class="section-title">Alut SatPOLAIR</h2>
+      <p class="section-subtitle">Siap beroperasi 24/7 untuk menjaga keamanan perairan Indramayu.</p>
     </div>
 
-    <div class="armada-grid">
+    <div class="armada-grid" id="armadaGrid">
 
-      <!-- Kapal 1 -->
+      <!-- Kapal 1: C8 (Speedboat Patroli Fiberglass Bermesin Ganda) -->
       <div class="kapal-card reveal">
         <div class="kapal-visual" style="background:linear-gradient(135deg,#001a5e,#003087)">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:92%;height:92%">
             <defs>
-              <linearGradient id="kh1" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#003087"/>
-                <stop offset="100%" style="stop-color:#001a5e"/>
+              <linearGradient id="c8Hull" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1b4d9b" />
+                <stop offset="55%" stop-color="#00266b" />
+                <stop offset="100%" stop-color="#001238" />
+              </linearGradient>
+              <linearGradient id="c8Cabin" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#d8ecff" />
+                <stop offset="100%" stop-color="#7aa7d9" />
               </linearGradient>
             </defs>
-            <rect x="20" y="120" width="280" height="45" rx="4" fill="url(#kh1)" stroke="rgba(0,180,216,0.5)" stroke-width="1.5"/>
-            <rect x="70" y="80" width="180" height="42" rx="3" fill="#002060" stroke="rgba(0,180,216,0.4)" stroke-width="1"/>
-            <rect x="100" y="45" width="120" height="37" rx="3" fill="#003087" stroke="rgba(0,180,216,0.6)" stroke-width="1.5"/>
-            <rect x="115" y="55" width="25" height="18" rx="2" fill="rgba(0,180,216,0.7)"/>
-            <rect x="148" y="55" width="25" height="18" rx="2" fill="rgba(0,180,216,0.6)"/>
-            <rect x="181" y="55" width="25" height="18" rx="2" fill="rgba(0,180,216,0.7)"/>
-            <line x1="160" y1="15" x2="160" y2="45" stroke="rgba(200,220,255,0.8)" stroke-width="2"/>
-            <rect x="163" y="22" width="18" height="6" rx="1" fill="#CE1126"/>
-            <rect x="163" y="28" width="18" height="6" rx="1" fill="#FFFFFF"/>
-            <text x="160" y="152" font-family="Arial" font-size="10" font-weight="bold" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="3">POLISI</text>
-            <path d="M20,130 L35,110 L35,130 Z" fill="rgba(0,180,216,0.2)"/>
-            <path d="M0,140 Q50,132 120,138 Q200,144 320,140" stroke="rgba(0,180,216,0.3)" stroke-width="1.5" fill="none"/>
+
+            <!-- Mesin Tempel Ganda (Twin Outboard) di Buritan -->
+            <rect x="24" y="104" width="16" height="24" rx="4" fill="#0d1b36" stroke="#00b4d8" stroke-width="1" />
+            <rect x="27" y="128" width="10" height="16" rx="2" fill="#081226" />
+            <rect x="31" y="102" width="17" height="25" rx="4" fill="#13264a" stroke="#00e5ff" stroke-width="1.2" />
+            <rect x="34" y="127" width="11" height="17" rx="2" fill="#0a162e" />
+            <line x1="33" y1="110" x2="46" y2="110" stroke="#00e5ff" stroke-width="1" />
+
+            <!-- Kabin Speedboat Aerodinamis -->
+            <path d="M115,114 L132,82 L202,82 L228,114 Z" fill="url(#c8Cabin)" stroke="#00e5ff" stroke-width="1.3" />
+            <!-- Kaca Depan & Samping -->
+            <polygon points="196,86 221,111 196,111" fill="#00b4d8" opacity="0.85" />
+            <polygon points="140,87 190,87 190,106 135,106" fill="#002255" stroke="#00e5ff" stroke-width="1" />
+            <line x1="163" y1="87" x2="163" y2="106" stroke="#7aa7d9" stroke-width="1.5" />
+
+            <!-- Radar Arch & Lampu Rotator Polisi -->
+            <path d="M126,82 L118,66 L142,66" fill="none" stroke="#cce6ff" stroke-width="2" stroke-linecap="round" />
+            <rect x="155" y="76" width="16" height="5" rx="2" fill="#0055ff" class="police-light-blue" />
+            <rect x="171" y="76" width="16" height="5" rx="2" fill="#ff2a2a" class="police-light-red" />
+
+            <!-- Tiang & Bendera Merah Putih -->
+            <line x1="122" y1="44" x2="122" y2="66" stroke="#cce6ff" stroke-width="1.5" />
+            <rect x="123" y="45" width="16" height="5" fill="#CE1126" />
+            <rect x="123" y="50" width="16" height="5" fill="#FFFFFF" />
+
+            <!-- Railing Haluan Depan -->
+            <polyline points="228,110 245,103 288,107 294,114" fill="none" stroke="#90e0ef" stroke-width="1.2" />
+            <line x1="262" y1="105" x2="262" y2="114" stroke="#90e0ef" stroke-width="1" />
+
+            <!-- Lambung V-Hull Runcing -->
+            <path d="M46,113 L298,114 L268,142 L48,142 Z" fill="url(#c8Hull)" stroke="#00e5ff" stroke-width="1.5" />
+            <!-- Garis Aksen Cyan Lambung -->
+            <path d="M47,121 L291,121" stroke="#00e5ff" stroke-width="2" />
+            <path d="M48,136 L273,136" stroke="rgba(0,229,255,0.4)" stroke-width="1" />
+
+            <!-- Identitas Lambung -->
+            <text x="155" y="133" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF"
+              text-anchor="middle" letter-spacing="3">POLISI</text>
+            <text x="248" y="132" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#00e5ff"
+              text-anchor="middle">C8</text>
+
+            <!-- Cipratan Air & Gelombang -->
+            <path d="M12,144 Q85,137 165,143 Q245,148 312,141" stroke="#00e5ff" stroke-width="1.5" fill="none"
+              opacity="0.6" />
+            <path d="M25,151 Q110,146 195,151 Q260,154 300,149" stroke="#00b4d8" stroke-width="1" fill="none"
+              opacity="0.35" />
           </svg>
           <div class="kapal-badge">Kapal Patroli</div>
         </div>
         <div class="kapal-info">
-          <div class="kapal-name">KP Indramayu — I</div>
-          <div class="kapal-type">Kapal Patroli Cepat</div>
+          <div class="kapal-name">C8</div>
+          <div class="kapal-type">Kapal Patroli</div>
           <div class="kapal-specs">
-            <div class="spec-item"><div class="spec-label">Panjang</div><div class="spec-value">28 m</div></div>
-            <div class="spec-item"><div class="spec-label">Kecepatan</div><div class="spec-value">25 knot</div></div>
-            <div class="spec-item"><div class="spec-label">Mesin</div><div class="spec-value">2× Diesel</div></div>
-            <div class="spec-item"><div class="spec-label">ABK</div><div class="spec-value">12 orang</div></div>
+            <div class="spec-item">
+              <div class="spec-label">Panjang</div>
+              <div class="spec-value">8-9 m</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Kecepatan</div>
+              <div class="spec-value">30 - 35 knot</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">ABK</div>
+              <div class="spec-value">6-8 orang</div>
+            </div>
           </div>
           <div class="kapal-divider"></div>
-          <p class="kapal-fungsi">Kapal patroli cepat untuk pengawasan dan penegakan hukum di wilayah perairan pantai utara Indramayu. Dilengkapi peralatan navigasi modern dan komunikasi radio.</p>
+          <p class="kapal-fungsi">Manuver cepat untuk patroli pesisir, pencegatan (intercept), dan respons darurat jarak
+            dekat.</p>
         </div>
       </div>
 
-      <!-- Kapal 2 -->
+      <!-- Kapal 2: C2 (Kapal Patroli Utama ±12m) -->
       <div class="kapal-card reveal">
         <div class="kapal-visual" style="background:linear-gradient(135deg,#001540,#002070)">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%">
-            <rect x="10" y="115" width="300" height="50" rx="5" fill="#002060" stroke="rgba(0,180,216,0.5)" stroke-width="1.5"/>
-            <rect x="50" y="75" width="220" height="42" rx="3" fill="#001540" stroke="rgba(0,180,216,0.4)" stroke-width="1"/>
-            <rect x="90" y="40" width="140" height="37" rx="4" fill="#003087" stroke="rgba(0,180,216,0.6)" stroke-width="1.5"/>
-            <rect x="100" y="48" width="30" height="20" rx="2" fill="rgba(0,200,255,0.7)"/>
-            <rect x="138" y="48" width="30" height="20" rx="2" fill="rgba(0,200,255,0.6)"/>
-            <rect x="176" y="48" width="30" height="20" rx="2" fill="rgba(0,200,255,0.7)"/>
-            <line x1="160" y1="12" x2="160" y2="40" stroke="rgba(200,220,255,0.9)" stroke-width="2.5"/>
-            <circle cx="160" cy="12" r="8" fill="none" stroke="rgba(0,180,216,0.7)" stroke-width="1.5" stroke-dasharray="3,2"/>
-            <circle cx="160" cy="12" r="3" fill="rgba(0,180,216,0.9)"/>
-            <!-- SAR markings -->
-            <rect x="55" y="80" width="22" height="22" rx="2" fill="rgba(255,100,50,0.6)" stroke="rgba(255,150,100,0.5)" stroke-width="1"/>
-            <text x="66" y="95" font-family="Arial" font-size="9" fill="white" text-anchor="middle" font-weight="bold">SAR</text>
-            <text x="160" y="148" font-family="Arial" font-size="9" font-weight="bold" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="3">POLISI</text>
-            <path d="M0,135 Q80,128 160,133 Q240,138 320,135" stroke="rgba(0,180,216,0.3)" stroke-width="1.5" fill="none"/>
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:92%;height:92%">
+            <defs>
+              <linearGradient id="c2Hull" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1a438a" />
+                <stop offset="50%" stop-color="#002060" />
+                <stop offset="100%" stop-color="#000f30" />
+              </linearGradient>
+              <linearGradient id="c2Bridge" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e2f1ff" />
+                <stop offset="100%" stop-color="#8bb6e8" />
+              </linearGradient>
+            </defs>
+
+            <!-- Railing Dek Belakang -->
+            <polyline points="30,111 30,97 82,97" fill="none" stroke="#90e0ef" stroke-width="1.2" />
+            <line x1="48" y1="97" x2="48" y2="111" stroke="#90e0ef" stroke-width="1" />
+            <line x1="65" y1="97" x2="65" y2="111" stroke="#90e0ef" stroke-width="1" />
+
+            <!-- Anjungan / Wheelhouse Panjang -->
+            <path d="M82,110 L96,70 L204,70 L226,108 Z" fill="url(#c2Bridge)" stroke="#00e5ff" stroke-width="1.4" />
+            <!-- Jendela Anjungan (Bridge Windows) -->
+            <polygon points="196,75 218,103 196,103" fill="#00b4d8" opacity="0.85" />
+            <rect x="166" y="75" width="24" height="18" rx="2" fill="#001f4d" stroke="#00e5ff" stroke-width="1" />
+            <rect x="137" y="75" width="24" height="18" rx="2" fill="#001f4d" stroke="#00e5ff" stroke-width="1" />
+            <rect x="108" y="75" width="24" height="18" rx="2" fill="#001f4d" stroke="#00e5ff" stroke-width="1" />
+
+            <!-- Pelampung Keselamatan (Lifebuoy SAR) -->
+            <circle cx="106" cy="99" r="7" fill="#ff5722" stroke="#ffffff" stroke-width="2" />
+            <circle cx="106" cy="99" r="3" fill="#8bb6e8" />
+
+            <!-- Tiang Radar Utama & Antena -->
+            <line x1="152" y1="34" x2="152" y2="70" stroke="#cce6ff" stroke-width="2.2" />
+            <line x1="172" y1="45" x2="172" y2="70" stroke="#cce6ff" stroke-width="1.3" />
+            <!-- Scanner Radar -->
+            <rect x="138" y="42" width="28" height="4" rx="2" fill="#ffffff" stroke="#00e5ff" stroke-width="1" />
+            <!-- Lampu Rotator -->
+            <rect x="182" y="64" width="12" height="5" rx="1.5" fill="#0055ff" class="police-light-blue" />
+            <rect x="194" y="64" width="12" height="5" rx="1.5" fill="#ff2a2a" class="police-light-red" />
+            <!-- Bendera Merah Putih -->
+            <rect x="154" y="34" width="15" height="4.5" fill="#CE1126" />
+            <rect x="154" y="38.5" width="15" height="4.5" fill="#FFFFFF" />
+
+            <!-- Railing Haluan Depan -->
+            <polyline points="226,106 248,96 296,95 302,104" fill="none" stroke="#90e0ef" stroke-width="1.3" />
+            <line x1="262" y1="96" x2="262" y2="105" stroke="#90e0ef" stroke-width="1" />
+            <line x1="280" y1="95" x2="280" y2="104" stroke="#90e0ef" stroke-width="1" />
+
+            <!-- Lambung Kapal Patroli Utama (Tinggi & Kokoh) -->
+            <path d="M26,111 L304,104 L276,144 L30,144 Z" fill="url(#c2Hull)" stroke="#00e5ff" stroke-width="1.6" />
+            <!-- Garis Strip Taktis -->
+            <path d="M27,120 L296,115" stroke="#00e5ff" stroke-width="2.2" />
+            <path d="M29,137 L281,137" stroke="rgba(0,229,255,0.45)" stroke-width="1.2" />
+
+            <!-- Identitas Lambung -->
+            <text x="155" y="133" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#FFFFFF"
+              text-anchor="middle" letter-spacing="3.5">POLISI</text>
+            <text x="255" y="129" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#00e5ff"
+              text-anchor="middle">C2</text>
+
+            <!-- Gelombang Laut -->
+            <path d="M8,146 Q85,139 165,145 Q245,150 315,143" stroke="#00e5ff" stroke-width="1.5" fill="none"
+              opacity="0.6" />
+            <path d="M22,153 Q115,148 205,153 Q265,156 305,151" stroke="#00b4d8" stroke-width="1" fill="none"
+              opacity="0.35" />
+          </svg>
+          <div class="kapal-badge">Kapal Patroli</div>
+        </div>
+        <div class="kapal-info">
+          <div class="kapal-name">C2</div>
+          <div class="kapal-type">Kapal Patroli</div>
+          <div class="kapal-specs">
+            <div class="spec-item">
+              <div class="spec-label">Panjang</div>
+              <div class="spec-value">12 m</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Kecepatan</div>
+              <div class="spec-value">28 knot</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Kapasitas</div>
+              <div class="spec-value">15 orang</div>
+            </div>
+          </div>
+          <div class="kapal-divider"></div>
+          <p class="kapal-fungsi">Kapal patroli utama untuk pengawasan perairan Laut Jawa hingga radius 60 nm dan
+            penegakan hukum.</p>
+        </div>
+      </div>
+
+      <!-- Kapal 3: Rubber Boat (Perahu Karet Taktis Bermotor) -->
+      <div class="kapal-card reveal">
+        <div class="kapal-visual" style="background:linear-gradient(135deg,#0a1830,#001a5e)">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:92%;height:92%">
+            <defs>
+              <linearGradient id="rbTube" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e3a6e" />
+                <stop offset="50%" stop-color="#0d2147" />
+                <stop offset="100%" stop-color="#061126" />
+              </linearGradient>
+            </defs>
+
+            <!-- Mesin Tempel Belakang (Outboard Motor) -->
+            <rect x="24" y="102" width="18" height="25" rx="5" fill="#0d1b36" stroke="#00e5ff" stroke-width="1.2" />
+            <rect x="28" y="127" width="10" height="18" rx="2" fill="#071022" />
+            <line x1="27" y1="110" x2="39" y2="110" stroke="#00e5ff" stroke-width="1" />
+
+            <!-- Konsol Kemudi Tengah (Center Console) & Roll Bar -->
+            <path d="M142,115 L150,86 L176,86 L184,115 Z" fill="#132d5e" stroke="#00e5ff" stroke-width="1.3" />
+            <!-- Windshield Konsol -->
+            <polygon points="154,86 160,74 174,74 176,86" fill="#00b4d8" opacity="0.75" stroke="#90e0ef"
+              stroke-width="1" />
+            <!-- Tiang Lampu Rotator Belakang -->
+            <path d="M72,115 L76,82 L94,82 L98,115" fill="none" stroke="#90e0ef" stroke-width="2" />
+            <rect x="76" y="77" width="9" height="4.5" rx="1.5" fill="#0055ff" class="police-light-blue" />
+            <rect x="85" y="77" width="9" height="4.5" rx="1.5" fill="#ff2a2a" class="police-light-red" />
+
+            <!-- Lunas Bawah (Rigid Keel) -->
+            <path d="M55,138 L272,138 L258,145 L62,145 Z" fill="#001233" stroke="#00b4d8" stroke-width="1" />
+
+            <!-- Tabung Karet Utama (Inflatable Tube) -->
+            <rect x="40" y="114" width="248" height="26" rx="13" fill="url(#rbTube)" stroke="#00e5ff"
+              stroke-width="1.6" />
+            <!-- Ujung Kerucut Buritan (End-Cone) -->
+            <path d="M40,120 L26,127 L40,134 Z" fill="#0a1936" stroke="#00b4d8" stroke-width="1.2" />
+
+            <!-- Garis Sekat Tabung Karet (Baffles) -->
+            <path d="M95,114 Q99,127 95,140" fill="none" stroke="#00b4d8" stroke-width="1.1" opacity="0.7" />
+            <path d="M165,114 Q169,127 165,140" fill="none" stroke="#00b4d8" stroke-width="1.1" opacity="0.7" />
+            <path d="M235,114 Q239,127 235,140" fill="none" stroke="#00b4d8" stroke-width="1.1" opacity="0.7" />
+
+            <!-- Tali Pegangan Samping (Grab Ropes) -->
+            <path d="M62,118 Q80,123 98,118 Q116,123 134,118" fill="none" stroke="#90e0ef" stroke-width="1.2" />
+            <path d="M192,118 Q210,123 228,118 Q246,123 264,118" fill="none" stroke="#90e0ef" stroke-width="1.2" />
+
+            <!-- Tulisan POLISI di Tabung Karet -->
+            <text x="165" y="132" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF"
+              text-anchor="middle" letter-spacing="3">POLISI</text>
+
+            <!-- Gelombang Air -->
+            <path d="M12,146 Q85,140 165,145 Q245,150 308,144" stroke="#00e5ff" stroke-width="1.5" fill="none"
+              opacity="0.6" />
+            <path d="M28,153 Q115,148 205,153 Q265,156 298,151" stroke="#00b4d8" stroke-width="1" fill="none"
+              opacity="0.35" />
           </svg>
           <div class="kapal-badge">SAR</div>
         </div>
         <div class="kapal-info">
-          <div class="kapal-name">KP Rescue — II</div>
-          <div class="kapal-type">Kapal SAR & Penyelamatan</div>
-          <div class="kapal-specs">
-            <div class="spec-item"><div class="spec-label">Panjang</div><div class="spec-value">22 m</div></div>
-            <div class="spec-item"><div class="spec-label">Kecepatan</div><div class="spec-value">20 knot</div></div>
-            <div class="spec-item"><div class="spec-label">Kapasitas</div><div class="spec-value">30 orang</div></div>
-            <div class="spec-item"><div class="spec-label">Jangkauan</div><div class="spec-value">150 nm</div></div>
-          </div>
-          <div class="kapal-divider"></div>
-          <p class="kapal-fungsi">Kapal khusus operasi SAR dilengkapi peralatan penyelamatan, perahu karet, dan medis darurat. Siap merespons darurat di laut dalam 15 menit.</p>
-        </div>
-      </div>
-
-      <!-- Kapal 3 -->
-      <div class="kapal-card reveal">
-        <div class="kapal-visual" style="background:linear-gradient(135deg,#0a1830,#001a5e)">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%">
-            <!-- Smaller, faster boat -->
-            <path d="M30,120 L290,120 L310,135 L270,148 L50,148 L15,133 Z" fill="#002060" stroke="rgba(0,180,216,0.5)" stroke-width="1.5"/>
-            <rect x="80" y="80" width="160" height="42" rx="3" fill="#001540" stroke="rgba(0,180,216,0.4)" stroke-width="1"/>
-            <rect x="110" y="50" width="100" height="32" rx="3" fill="#003087" stroke="rgba(0,180,216,0.7)" stroke-width="2"/>
-            <rect x="118" y="57" width="22" height="16" rx="2" fill="rgba(0,200,255,0.8)"/>
-            <rect x="148" y="57" width="22" height="16" rx="2" fill="rgba(0,200,255,0.7)"/>
-            <rect x="178" y="57" width="16" height="16" rx="2" fill="rgba(0,200,255,0.6)"/>
-            <!-- Fast hull lines -->
-            <path d="M15,135 Q5,135 0,140" stroke="rgba(255,255,255,0.3)" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M15,142 Q2,143 0,148" stroke="rgba(255,255,255,0.15)" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <line x1="160" y1="18" x2="160" y2="50" stroke="rgba(200,220,255,0.8)" stroke-width="2"/>
-            <!-- Police light bar -->
-            <rect x="110" y="45" width="100" height="6" rx="2" fill="rgba(0,0,255,0.5)"/>
-            <rect x="110" y="45" width="48" height="6" rx="2" fill="rgba(0,0,255,0.7)" class="police-light-blue"/>
-            <rect x="160" y="45" width="50" height="6" rx="2" fill="rgba(255,30,30,0.7)" class="police-light-red"/>
-            <text x="160" y="138" font-family="Arial" font-size="9" font-weight="bold" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="3">POLISI</text>
-            <path d="M0,128 Q80,122 160,126 Q240,130 320,128" stroke="rgba(0,180,216,0.3)" stroke-width="1.5" fill="none"/>
-          </svg>
-          <div class="kapal-badge">Rigit</div>
-        </div>
-        <div class="kapal-info">
-          <div class="kapal-name">RHIB Falcon — III</div>
+          <div class="kapal-name">Rubber Boat</div>
           <div class="kapal-type">Rigid Hull Inflatable Boat</div>
           <div class="kapal-specs">
-            <div class="spec-item"><div class="spec-label">Panjang</div><div class="spec-value">8.5 m</div></div>
-            <div class="spec-item"><div class="spec-label">Kecepatan</div><div class="spec-value">45 knot</div></div>
-            <div class="spec-item"><div class="spec-label">Mesin</div><div class="spec-value">2× Yamaha</div></div>
-            <div class="spec-item"><div class="spec-label">ABK</div><div class="spec-value">6 orang</div></div>
+            <div class="spec-item">
+              <div class="spec-label">Panjang</div>
+              <div class="spec-value">4.8m</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Kecepatan</div>
+              <div class="spec-value">20 knot</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">ABK</div>
+              <div class="spec-value">6 orang</div>
+            </div>
           </div>
           <div class="kapal-divider"></div>
-          <p class="kapal-fungsi">Perahu cepat RHIB untuk respons darurat, pengejaran, dan operasi khusus di perairan dangkal. Mampu beroperasi dalam kondisi gelombang tinggi.</p>
+          <p class="kapal-fungsi">Perahu cepat RHIB untuk respons darurat, pengejaran, dan operasi khusus di perairan
+            dangkal. Mampu beroperasi dalam kondisi gelombang tinggi.</p>
         </div>
       </div>
 
-      <!-- Kapal 4 -->
-      <div class="kapal-card reveal">
-        <div class="kapal-visual" style="background:linear-gradient(135deg,#001030,#002060)">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:90%;height:90%">
-            <!-- Larger command vessel -->
-            <rect x="15" y="100" width="290" height="60" rx="5" fill="#001540" stroke="rgba(0,180,216,0.5)" stroke-width="2"/>
-            <rect x="40" y="62" width="240" height="40" rx="3" fill="#002060" stroke="rgba(0,180,216,0.4)" stroke-width="1"/>
-            <rect x="80" y="28" width="160" height="36" rx="4" fill="#003087" stroke="rgba(0,180,216,0.7)" stroke-width="1.5"/>
-            <!-- Multiple windows -->
-            <rect x="90" y="35" width="22" height="16" rx="2" fill="rgba(0,200,255,0.7)"/>
-            <rect x="120" y="35" width="22" height="16" rx="2" fill="rgba(0,200,255,0.6)"/>
-            <rect x="150" y="35" width="22" height="16" rx="2" fill="rgba(0,200,255,0.8)"/>
-            <rect x="180" y="35" width="22" height="16" rx="2" fill="rgba(0,200,255,0.6)"/>
-            <rect x="210" y="35" width="18" height="16" rx="2" fill="rgba(0,200,255,0.5)"/>
-            <!-- Antenna mast -->
-            <line x1="160" y1="5" x2="160" y2="28" stroke="rgba(200,220,255,0.9)" stroke-width="2.5"/>
-            <line x1="140" y1="12" x2="180" y2="12" stroke="rgba(200,220,255,0.6)" stroke-width="1"/>
-            <!-- Crane -->
-            <line x1="50" y1="62" x2="50" y2="100" stroke="rgba(150,180,255,0.7)" stroke-width="2"/>
-            <line x1="50" y1="75" x2="85" y2="85" stroke="rgba(150,180,255,0.5)" stroke-width="1.5"/>
-            <!-- Funnel -->
-            <rect x="255" y="68" width="25" height="35" rx="3" fill="#001020" stroke="rgba(0,180,216,0.3)" stroke-width="1"/>
-            <text x="160" y="145" font-family="Arial" font-size="10" font-weight="bold" fill="rgba(255,255,255,0.75)" text-anchor="middle" letter-spacing="3">POLISI</text>
-            <!-- Wake -->
-            <path d="M0,120 Q80,113 160,118 Q240,123 320,120" stroke="rgba(0,180,216,0.25)" stroke-width="2" fill="none"/>
-          </svg>
-          <div class="kapal-badge">Komando</div>
-        </div>
-        <div class="kapal-info">
-          <div class="kapal-name">KP Cirebon — IV</div>
-          <div class="kapal-type">Kapal Komando & Koordinasi</div>
-          <div class="kapal-specs">
-            <div class="spec-item"><div class="spec-label">Panjang</div><div class="spec-value">38 m</div></div>
-            <div class="spec-item"><div class="spec-label">Kecepatan</div><div class="spec-value">18 knot</div></div>
-            <div class="spec-item"><div class="spec-label">Endurance</div><div class="spec-value">7 hari</div></div>
-            <div class="spec-item"><div class="spec-label">ABK</div><div class="spec-value">20 orang</div></div>
-          </div>
-          <div class="kapal-divider"></div>
-          <p class="kapal-fungsi">Kapal utama komando dilengkapi ruang operasi, sistem komunikasi canggih, dan fasilitas akomodasi untuk operasi jangka panjang di laut lepas.</p>
-        </div>
-      </div>
 
+      
     </div>
   </div>
 </section>
 
 
 <!-- ══════════════════════════════════════════════════════
-     4. FASILITAS
+4. SARPRAS & ALSUS
 ═══════════════════════════════════════════════════════ -->
+<style>
+  #fasilitas .fasilitas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  #fasilitas .fasilitas-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @media (max-width: 992px) {
+    #fasilitas .fasilitas-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    #fasilitas .fasilitas-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
 <section id="fasilitas" class="section">
   <div class="container">
     <div class="section-header reveal">
-      <div class="section-badge">🏗️ Sarana & Prasarana</div>
-      <h2 class="section-title">Fasilitas Pendukung</h2>
-      <p class="section-subtitle">Dilengkapi fasilitas modern untuk mendukung operasional POLAIR yang profesional dan efektif.</p>
+      <div class="section-badge">SarPras & Alsus</div>
+      <h2 class="section-title">Sarana, Prasarana & Alsus</h2>
+      <p class="section-subtitle">Dilengkapi fasilitas dan peralatan khusus modern untuk mendukung operasional POLAIR
+        yang profesional dan efektif.</p>
     </div>
 
     <div class="fasilitas-grid">
+      <!-- 1. Sandar Kapal -->
       <div class="fasilitas-card reveal">
         <div class="fasilitas-icon-wrap">⚓</div>
-        <h3>Dermaga & Dok Kapal</h3>
-        <p>Dermaga khusus POLAIR dengan kapasitas sandar hingga 8 unit kapal patroli secara bersamaan.</p>
+        <h3>Sandar Kapal</h3>
+        <p>Area tambat khusus di Mako Satpolair untuk mendukung kesiapsiagaan sandar kapal patroli C8 dan C2.</p>
       </div>
+
+      <!-- 2. Sel Tahanan -->
       <div class="fasilitas-card reveal">
-        <div class="fasilitas-icon-wrap">📡</div>
-        <h3>Pusat Komunikasi</h3>
-        <p>Ruang komunikasi 24 jam dengan sistem radio VHF, HF, dan komunikasi satelit terintegrasi.</p>
+        <div class="fasilitas-icon-wrap">🔒</div>
+        <h3>Sel Tahanan</h3>
+        <p>Ruang tahanan sementara yang aman sesuai prosedur untuk pengamanan terduga pelaku tindak pidana di wilayah
+          perairan.</p>
       </div>
-      <div class="fasilitas-card reveal">
-        <div class="fasilitas-icon-wrap">🔧</div>
-        <h3>Bengkel Kapal</h3>
-        <p>Fasilitas perawatan dan perbaikan kapal dengan teknisi berpengalaman dan peralatan lengkap.</p>
-      </div>
-      <div class="fasilitas-card reveal">
-        <div class="fasilitas-icon-wrap">🏊</div>
-        <h3>Kolam Latihan</h3>
-        <p>Kolam renang dan latihan selam untuk meningkatkan kemampuan menyelam dan SAR personel.</p>
-      </div>
-      <div class="fasilitas-card reveal">
-        <div class="fasilitas-icon-wrap">🏥</div>
-        <h3>Pos Medis</h3>
-        <p>Fasilitas medis darurat siap 24 jam untuk penanganan pertama korban kecelakaan laut.</p>
-      </div>
-      <div class="fasilitas-card reveal">
-        <div class="fasilitas-icon-wrap">🎯</div>
-        <h3>Lapangan Latihan</h3>
-        <p>Area latihan fisik dan taktis untuk menjaga kebugaran dan kesiapan tempur personel.</p>
-      </div>
+
+      <!-- 3. Perangkat Siaga 110 -->
       <div class="fasilitas-card reveal">
         <div class="fasilitas-icon-wrap">💻</div>
-        <h3>Ruang Operasi</h3>
-        <p>Command center dengan monitor multi-layar, sistem AIS pelacak kapal, dan radar maritim.</p>
+        <h3>Perangkat Siaga 110</h3>
+        <p>Fasilitas komputer operasional administrasi serta pusat penerimaan laporan darurat masyarakat melalui layanan
+          Call Center 110.</p>
       </div>
+
+      <!-- 4. SPBN / Kendaraan Patroli -->
       <div class="fasilitas-card reveal">
         <div class="fasilitas-icon-wrap">⛽</div>
         <h3>SPBN (SPBU Nelayan)</h3>
-        <p>Stasiun pengisian bahan bakar kapal untuk mendukung operasi yang efisien dan berkelanjutan.</p>
+        <p>Stasiun pengisian bahan bakar kapal untuk mendukung operasi patroli perairan yang efisien dan berkelanjutan.
+        </p>
+      </div>
+
+      <!-- 5. Alsus: Sonar Bawah Air -->
+      <div class="fasilitas-card reveal">
+        <div class="fasilitas-icon-wrap">📡</div>
+        <h3>Sonar Bawah Air</h3>
+        <p>Perangkat deteksi gelombang akustik bawah permukaan untuk membantu pencarian korban tenggelam maupun objek di
+          dalam air.</p>
+      </div>
+
+      <!-- 6. Alsus: U-Safe -->
+      <div class="fasilitas-card reveal">
+        <div class="fasilitas-icon-wrap">🛟</div>
+        <h3>U-Safe</h3>
+        <p>Pelampung penyelamat modern berbasis kendali jarak jauh (remote control) untuk evakuasi cepat korban
+          kecelakaan di perairan.</p>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ══════════════════════════════════════════════════════
-     5. KEGIATAN
-═══════════════════════════════════════════════════════ -->
-<section id="kegiatan" class="section">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-badge">⚡ Aktivitas Operasional</div>
-      <h2 class="section-title">Kegiatan POLAIR</h2>
-      <p class="section-subtitle">Berbagai kegiatan operasional POLAIR Indramayu dalam menjaga keamanan dan melayani masyarakat.</p>
-    </div>
-
-    <div class="kegiatan-tabs">
-      <button class="kegiatan-tab active" data-filter="all">Semua</button>
-      <button class="kegiatan-tab" data-filter="patroli">🚢 Patroli</button>
-      <button class="kegiatan-tab" data-filter="sar">🆘 SAR</button>
-      <button class="kegiatan-tab" data-filter="sosial">🤝 Sosial</button>
-      <button class="kegiatan-tab" data-filter="gakkum">⚖️ Gakkum</button>
-    </div>
-
-    <div class="kegiatan-grid" id="kegiatanGrid">
-
-      <div class="kegiatan-card reveal" data-cat="patroli" data-static="true">
-        <div class="kegiatan-visual" style="background:linear-gradient(135deg,#001a5e,#003087)">
-          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
-            <rect x="10" y="85" width="280" height="50" rx="4" fill="#002060"/>
-            <rect x="40" y="50" width="220" height="37" rx="3" fill="#001540"/>
-            <rect x="80" y="22" width="140" height="30" rx="3" fill="#003087"/>
-            <rect x="90" y="28" width="22" height="16" rx="2" fill="rgba(0,200,255,0.7)"/>
-            <rect x="120" y="28" width="22" height="16" rx="2" fill="rgba(0,200,255,0.6)"/>
-            <rect x="150" y="28" width="22" height="16" rx="2" fill="rgba(0,200,255,0.7)"/>
-            <line x1="150" y1="5" x2="150" y2="22" stroke="rgba(200,220,255,0.8)" stroke-width="2"/>
-            <path d="M0,95 Q75,88 150,93 Q225,98 300,95" stroke="rgba(0,180,216,0.4)" stroke-width="1.5" fill="none"/>
-            <text x="150" y="122" font-family="Arial" font-size="9" font-weight="bold" fill="rgba(255,255,255,0.6)" text-anchor="middle" letter-spacing="3">POLISI</text>
-          </svg>
-        </div>
-        <div class="kegiatan-card-body">
-          <span class="kegiatan-cat">🚢 Patroli</span>
-          <h3>Patroli Rutin Perairan Pantai Utara</h3>
-          <p>Patroli harian di sepanjang pesisir pantai utara Indramayu untuk memantau aktivitas kapal nelayan dan keamanan umum.</p>
-          <div class="kegiatan-meta">
-            <span class="kegiatan-date">📅 Rutin Harian</span>
-            <span class="kegiatan-date">📍 Pantai Utara</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="kegiatan-card reveal" data-cat="sar" data-static="true">
-        <div class="kegiatan-visual" style="background:linear-gradient(135deg,#1a0a00,#4a1a00)">
-          <div style="font-size:5rem;display:flex;align-items:center;justify-content:center;height:100%;filter:drop-shadow(0 0 20px rgba(255,100,0,0.5))">🆘</div>
-        </div>
-        <div class="kegiatan-card-body">
-          <span class="kegiatan-cat">🆘 SAR</span>
-          <h3>Operasi SAR Kapal Nelayan Tenggelam</h3>
-          <p>Tim SAR POLAIR berhasil menyelamatkan 7 nelayan yang mengalami kecelakaan kapal di perairan 12 mil dari pesisir Indramayu.</p>
-          <div class="kegiatan-meta">
-            <span class="kegiatan-date">📅 Sep 2026</span>
-            <span class="kegiatan-date">📍 Perairan 12 mil</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="kegiatan-card reveal" data-cat="sosial" data-static="true">
-        <div class="kegiatan-visual" style="background:linear-gradient(135deg,#0a1a00,#1a3a00)">
-          <div style="font-size:5rem;display:flex;align-items:center;justify-content:center;height:100%;filter:drop-shadow(0 0 20px rgba(50,200,50,0.4))">🎓</div>
-        </div>
-        <div class="kegiatan-card-body">
-          <span class="kegiatan-cat">🤝 Sosial</span>
-          <h3>Sosialisasi Keselamatan Nelayan</h3>
-          <p>Program edukasi keselamatan pelayaran bagi 200 nelayan di Desa Karangsong — penggunaan jaket keselamatan dan prosedur darurat.</p>
-          <div class="kegiatan-meta">
-            <span class="kegiatan-date">📅 Agt 2026</span>
-            <span class="kegiatan-date">📍 Karangsong</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="kegiatan-card reveal" data-cat="gakkum" data-static="true">
-        <div class="kegiatan-visual" style="background:linear-gradient(135deg,#1a0010,#3a0030)">
-          <div style="font-size:5rem;display:flex;align-items:center;justify-content:center;height:100%;filter:drop-shadow(0 0 20px rgba(200,0,200,0.4))">⚖️</div>
-        </div>
-        <div class="kegiatan-card-body">
-          <span class="kegiatan-cat">⚖️ Gakkum</span>
-          <h3>Operasi Penertiban Kapal Ilegal</h3>
-          <p>Berhasil menertibkan 15 kapal tanpa dokumen lengkap dan menangkap 3 kapal asing yang melakukan illegal fishing di ZEE.</p>
-          <div class="kegiatan-meta">
-            <span class="kegiatan-date">📅 Jul 2026</span>
-            <span class="kegiatan-date">📍 ZEE Indramayu</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="kegiatan-card reveal" data-cat="sosial" data-static="true">
-        <div class="kegiatan-visual" style="background:linear-gradient(135deg,#001a10,#003020)">
-          <div style="font-size:5rem;display:flex;align-items:center;justify-content:center;height:100%;filter:drop-shadow(0 0 20px rgba(0,200,100,0.4))">🌊</div>
-        </div>
-        <div class="kegiatan-card-body">
-          <span class="kegiatan-cat">🤝 Sosial</span>
-          <h3>Bakti Sosial Pesisir Pantai</h3>
-          <p>Kegiatan bakti sosial bersih pantai dan pembagian sembako kepada keluarga nelayan kurang mampu di Pesisir Indramayu.</p>
-          <div class="kegiatan-meta">
-            <span class="kegiatan-date">📅 Jun 2026</span>
-            <span class="kegiatan-date">📍 Pesisir Indramayu</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="kegiatan-card reveal" data-cat="patroli" data-static="true">
-        <div class="kegiatan-visual" style="background:linear-gradient(135deg,#0a0010,#001a3a)">
-          <div style="font-size:5rem;display:flex;align-items:center;justify-content:center;height:100%;filter:drop-shadow(0 0 20px rgba(0,100,255,0.5))">🌙</div>
-        </div>
-        <div class="kegiatan-card-body">
-          <span class="kegiatan-cat">🚢 Patroli</span>
-          <h3>Patroli Malam Pengamanan Alur Pelayaran</h3>
-          <p>Patroli malam intensif di alur pelayaran utama untuk mencegah penyelundupan dan kejahatan laut pada malam hari.</p>
-          <div class="kegiatan-meta">
-            <span class="kegiatan-date">📅 Rutin Malam</span>
-            <span class="kegiatan-date">📍 Alur Pelayaran</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
 
 <!-- ══════════════════════════════════════════════════════
      8. WILAYAH KERJA
@@ -776,7 +937,7 @@
   <div class="container">
     <div class="section-header reveal">
       <div class="section-badge">🗺️ Zona Operasi</div>
-      <h2 class="section-title">Wilayah Kerja</h2>
+      <h2 class="section-title">Wilayah Hukum Perairan</h2>
       <p class="section-subtitle">POLAIR Indramayu beroperasi di wilayah perairan seluas ±4.800 km² di Laut Jawa bagian utara Jawa Barat.</p>
     </div>
 
@@ -788,12 +949,12 @@
       <div class="wilayah-card">
         <div class="wi">🏖️</div>
         <h3>Pesisir Pantai Utara</h3>
-        <p>Sepanjang ±147 km garis pantai utara Kabupaten Indramayu dari Kecamatan Sukra hingga Kecamatan Patrol.</p>
+        <p>Sepanjang ±144 km garis pantai utara Kabupaten Indramayu dari Kecamatan Sukra hingga Kecamatan Patrol.</p>
       </div>
       <div class="wilayah-card">
         <div class="wi">🌊</div>
         <h3>Laut Jawa</h3>
-        <p>Perairan Laut Jawa hingga radius 60 mil laut dari garis pantai, mencakup jalur pelayaran internasional.</p>
+        <p>Perairan Laut Jawa hingga radius 89 mil laut dari garis pantai, mencakup jalur pelayaran internasional.</p>
       </div>
       <div class="wilayah-card">
         <div class="wi">🏝️</div>
@@ -805,15 +966,15 @@
     <!-- Koordinat dan stats -->
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem;" class="reveal">
       <div style="text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)">
-        <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--accent);font-weight:900">±147 km</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--accent);font-weight:900">±144 km</div>
         <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem">Garis Pantai</div>
       </div>
       <div style="text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)">
-        <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--accent);font-weight:900">±4.800 km²</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--accent);font-weight:900">±65.144 km²</div>
         <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem">Luas Wilayah</div>
       </div>
       <div style="text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)">
-        <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--accent);font-weight:900">60 nm</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--accent);font-weight:900">144.000 km</div>
         <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem">Radius Operasi</div>
       </div>
       <div style="text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)">
@@ -849,94 +1010,725 @@
         <br/>
         <a href="#kontak" class="btn-primary" style="display:inline-flex">📞 Hubungi Kami untuk Sosialisasi</a>
       </div>
-      <div class="edu-visual">🛟</div>
+      <div class="edu-visual" style="width:100%; max-width:640px; margin:0 auto;">
+        <style>
+          .edu-human-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 11;
+            min-height: 340px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: radial-gradient(circle at 70% 24%, rgba(0, 180, 216, 0.24), rgba(2, 12, 38, 0.97) 74%);
+            border: 1px solid rgba(0, 229, 255, 0.42);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6), inset 0 0 28px rgba(0, 180, 216, 0.14);
+            user-select: none;
+          }
+      
+          .edu-human-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+          }
+      
+          /* Transform-box agar rotasi & skala SVG selalu presisi di titik tengah objek */
+          .edu-human-svg g,
+          .edu-human-svg path,
+          .edu-human-svg rect,
+          .edu-human-svg circle {
+            transform-box: fill-box;
+          }
+      
+          /* Gerakan dasar suasana laut & karakter */
+          .eh-boat-bob {
+            transform-origin: center;
+            animation: ehBoatFloat 3.8s ease-in-out infinite;
+          }
+      
+          .eh-wave-back {
+            animation: ehWaveBack 4.8s ease-in-out infinite;
+          }
+      
+          .eh-wave-front {
+            animation: ehWaveFront 3.6s ease-in-out infinite;
+          }
+      
+          .eh-officer-arm {
+            transform-origin: 12% 20%;
+            animation: ehOfficerTalk 3s ease-in-out infinite;
+          }
+      
+          .eh-fisherman-nod {
+            transform-origin: center bottom;
+            animation: ehHeadNod 3.6s ease-in-out infinite;
+          }
+      
+          /* SIKLUS 6 KEGIATAN MANUSIA (18 DETIK = 3 DETIK PER POIN) */
+          /* 01 (0% - 16.6%): Memakai & Mengecek Jaket Pelampung */
+          .eh-act-1 {
+            opacity: 0;
+            animation: ehStep1 18s ease-in-out infinite;
+          }
+      
+          .eh-vest-glow {
+            animation: ehVestGlow 18s ease-in-out infinite;
+          }
+      
+          /* 02 (16.6% - 33.3%): Mengecek Prakiraan Cuaca BMKG */
+          .eh-act-2 {
+            opacity: 0;
+            animation: ehStep2 18s ease-in-out infinite;
+          }
+      
+          /* 03 (33.3% - 50%): Menguji Alat Komunikasi Radio VHF */
+          .eh-act-3 {
+            opacity: 0;
+            animation: ehStep3 18s ease-in-out infinite;
+          }
+      
+          .eh-vhf-wave {
+            transform-origin: center;
+            animation: ehRadioPulse 1.4s ease-out infinite;
+          }
+      
+          .eh-vhf-wave.delay {
+            animation-delay: 0.7s;
+          }
+      
+          /* 04 (50% - 66.6%): Melaporkan Peta Rencana Pelayaran */
+          .eh-act-4 {
+            opacity: 0;
+            animation: ehStep4 18s ease-in-out infinite;
+          }
+      
+          /* 05 (66.6% - 83.3%): Mengecek Cadangan Bahan Bakar (BBM) */
+          .eh-act-5 {
+            opacity: 0;
+            animation: ehStep5 18s ease-in-out infinite;
+          }
+      
+          /* 06 (83.3% - 100%): Memuat Kotak P3K Lengkap ke Kapal */
+          .eh-act-6 {
+            opacity: 0;
+            animation: ehStep6 18s ease-in-out infinite;
+          }
+      
+          .eh-p3k-transfer {
+            animation: ehP3kMove 18s ease-in-out infinite;
+          }
+      
+          /* HUD Caption Dinamis di Bagian Bawah */
+          .edu-hud-bar {
+            position: absolute;
+            left: 50%;
+            bottom: 12px;
+            transform: translateX(-50%);
+            z-index: 4;
+            width: 88%;
+            max-width: 470px;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(3, 16, 48, 0.92);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
+            overflow: hidden;
+          }
+      
+          .edu-hud-item {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #e0f7ff;
+            white-space: nowrap;
+            opacity: 0;
+          }
+      
+          .edu-hud-badge {
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(0, 229, 255, 0.18);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            color: #00e5ff;
+            font-size: 0.65rem;
+          }
+      
+          .eh-cap-1 {
+            animation: ehStep1 18s ease-in-out infinite;
+          }
+      
+          .eh-cap-2 {
+            animation: ehStep2 18s ease-in-out infinite;
+          }
+      
+          .eh-cap-3 {
+            animation: ehStep3 18s ease-in-out infinite;
+          }
+      
+          .eh-cap-4 {
+            animation: ehStep4 18s ease-in-out infinite;
+          }
+      
+          .eh-cap-5 {
+            animation: ehStep5 18s ease-in-out infinite;
+          }
+      
+          .eh-cap-6 {
+            animation: ehStep6 18s ease-in-out infinite;
+          }
+      
+          @keyframes ehStep1 {
+      
+            0%,
+            100% {
+              opacity: 0;
+            }
+      
+            2%,
+            14.5% {
+              opacity: 1;
+            }
+      
+            16.6% {
+              opacity: 0;
+            }
+          }
+      
+          @keyframes ehStep2 {
+      
+            0%,
+            16.6% {
+              opacity: 0;
+            }
+      
+            18.6%,
+            31.3% {
+              opacity: 1;
+            }
+      
+            33.3%,
+            100% {
+              opacity: 0;
+            }
+          }
+      
+          @keyframes ehStep3 {
+      
+            0%,
+            33.3% {
+              opacity: 0;
+            }
+      
+            35.3%,
+            48% {
+              opacity: 1;
+            }
+      
+            50%,
+            100% {
+              opacity: 0;
+            }
+          }
+      
+          @keyframes ehStep4 {
+      
+            0%,
+            50% {
+              opacity: 0;
+            }
+      
+            52%,
+            64.6% {
+              opacity: 1;
+            }
+      
+            66.6%,
+            100% {
+              opacity: 0;
+            }
+          }
+      
+          @keyframes ehStep5 {
+      
+            0%,
+            66.6% {
+              opacity: 0;
+            }
+      
+            68.6%,
+            81.3% {
+              opacity: 1;
+            }
+      
+            83.3%,
+            100% {
+              opacity: 0;
+            }
+          }
+      
+          @keyframes ehStep6 {
+      
+            0%,
+            83.3% {
+              opacity: 0;
+            }
+      
+            85.3%,
+            98% {
+              opacity: 1;
+            }
+      
+            100% {
+              opacity: 0;
+            }
+          }
+      
+          @keyframes ehVestGlow {
+      
+            0%,
+            16.6%,
+            100% {
+              filter: brightness(1);
+            }
+      
+            3%,
+            14% {
+              filter: brightness(1.35) drop-shadow(0 0 8px #fb923c);
+            }
+          }
+      
+          @keyframes ehP3kMove {
+      
+            0%,
+            83.3% {
+              transform: translate(0px, 0px);
+            }
+      
+            90%,
+            97% {
+              transform: translate(68px, -10px);
+            }
+      
+            100% {
+              transform: translate(0px, 0px);
+            }
+          }
+      
+          @keyframes ehRadioPulse {
+            0% {
+              transform: scale(0.45);
+              opacity: 0.95;
+            }
+      
+            100% {
+              transform: scale(2.1);
+              opacity: 0;
+            }
+          }
+      
+          @keyframes ehBoatFloat {
+      
+            0%,
+            100% {
+              transform: translateY(0px) rotate(-0.7deg);
+            }
+      
+            50% {
+              transform: translateY(-4px) rotate(0.7deg);
+            }
+          }
+      
+          @keyframes ehOfficerTalk {
+      
+            0%,
+            100% {
+              transform: rotate(-6deg);
+            }
+      
+            50% {
+              transform: rotate(8deg);
+            }
+          }
+      
+          @keyframes ehHeadNod {
+      
+            0%,
+            100% {
+              transform: rotate(0deg);
+            }
+      
+            50% {
+              transform: rotate(3deg);
+            }
+          }
+      
+          @keyframes ehWaveFront {
+      
+            0%,
+            100% {
+              transform: translateX(-8px);
+            }
+      
+            50% {
+              transform: translateX(8px);
+            }
+          }
+      
+          @keyframes ehWaveBack {
+      
+            0%,
+            100% {
+              transform: translateX(8px);
+            }
+      
+            50% {
+              transform: translateX(-8px);
+            }
+          }
+        </style>
+      
+        <div class="edu-human-stage">
+          <svg class="edu-human-svg" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ehWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#0077b6" stop-opacity="0.78" />
+                <stop offset="100%" stop-color="#02102e" stop-opacity="0.98" />
+              </linearGradient>
+              <linearGradient id="ehHullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e4fa3" />
+                <stop offset="100%" stop-color="#06183d" />
+              </linearGradient>
+              <radialGradient id="ehSpotGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+      
+            <!-- Latar Radar & Garis Horizon Laut -->
+            <circle cx="280" cy="215" r="145" fill="none" stroke="rgba(0, 229, 255, 0.1)" stroke-width="1.2"
+              stroke-dasharray="6 8" />
+            <line x1="0" y1="242" x2="560" y2="242" stroke="rgba(0, 229, 255, 0.18)" stroke-width="1.2" />
+      
+            <!-- Mercusuar Pelabuhan Karangsong di Kejauhan -->
+            <g opacity="0.4">
+              <polygon points="512,242 519,192 528,192 535,242" fill="#1e3a8a" />
+              <rect x="517" y="184" width="13" height="8" rx="1.5" fill="#00e5ff" />
+              <circle cx="523.5" cy="188" r="10" fill="rgba(0, 229, 255, 0.3)" />
+            </g>
+      
+            <!-- Ombak Lapis Belakang -->
+            <path class="eh-wave-back" d="M -30,248 Q 40,238 110,248 T 250,248 T 390,248 T 590,248 L 590,360 L -30,360 Z"
+              fill="rgba(7, 37, 92, 0.78)" />
+      
+            <!-- Dermaga Pelabuhan (Sisi Kiri hingga Tengah) -->
+            <g>
+              <rect x="28" y="238" width="10" height="58" fill="#0f294a" />
+              <rect x="98" y="238" width="10" height="58" fill="#0f294a" />
+              <rect x="168" y="238" width="10" height="58" fill="#0f294a" />
+              <rect x="234" y="238" width="10" height="58" fill="#0f294a" />
+              <!-- Lantai Dermaga -->
+              <rect x="0" y="230" width="256" height="10" rx="3" fill="#1e3a8a" stroke="#00e5ff" stroke-width="1.2" />
+              <!-- Tonggak Tambat Kapal -->
+              <rect x="238" y="218" width="9" height="12" rx="2" fill="#38bdf8" />
+            </g>
+      
+            <!-- ===================================================== -->
+            <!-- SOROTAN VISUAL KEGIATAN MANUSIA (POIN 01 S/D 06)      -->
+            <!-- ===================================================== -->
+      
+            <!-- Sorotan 01: Fokus ke Jaket Pelampung yang Dipakai Nelayan 1 -->
+            <g class="eh-act-1">
+              <circle cx="195" cy="175" r="46" fill="url(#ehSpotGrad)" />
+              <circle cx="195" cy="175" r="28" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="5 4" />
+            </g>
+      
+            <!-- Sorotan 02: Petugas & Nelayan Mengecek Prakiraan Cuaca BMKG -->
+            <g class="eh-act-2">
+              <circle cx="145" cy="84" r="44" fill="url(#ehSpotGrad)" />
+              <!-- Ikon Matahari, Awan & Gelombang BMKG di Langit -->
+              <circle cx="136" cy="76" r="11" fill="#facc15" />
+              <path
+                d="M 134,88 Q 134,78 145,78 Q 154,78 156,85 Q 165,85 165,92 Q 165,98 156,98 L 135,98 Q 128,98 128,92 Q 128,88 134,88 Z"
+                fill="#e0f2fe" />
+              <path d="M 126,105 Q 136,101 146,105 T 166,105" fill="none" stroke="#00e5ff" stroke-width="2.2"
+                stroke-linecap="round" />
+              <text x="146" y="117" font-family="Orbitron, Arial, sans-serif" font-size="8.5" font-weight="bold"
+                fill="#00e5ff" text-anchor="middle">BMKG AMAN</text>
+            </g>
+      
+            <!-- Sorotan 03: Komunikasi Radio VHF (Channel 16) antara Kapal & Petugas -->
+            <g class="eh-act-3">
+              <circle cx="348" cy="138" r="46" fill="url(#ehSpotGrad)" />
+              <circle class="eh-vhf-wave" cx="348" cy="138" r="16" fill="none" stroke="#00e5ff" stroke-width="2" />
+              <circle class="eh-vhf-wave delay" cx="348" cy="138" r="16" fill="none" stroke="#10b981" stroke-width="2" />
+              <rect x="318" y="102" width="60" height="18" rx="9" fill="rgba(3, 16, 48, 0.9)" stroke="#00e5ff"
+                stroke-width="1" />
+              <text x="348" y="114" font-family="Orbitron, Arial, sans-serif" font-size="8" font-weight="bold" fill="#00e5ff"
+                text-anchor="middle">VHF CH-16</text>
+            </g>
+      
+            <!-- Sorotan 04: Nelayan Menyerahkan Peta Rencana Pelayaran ke Polair -->
+            <g class="eh-act-4">
+              <circle cx="145" cy="168" r="44" fill="url(#ehSpotGrad)" />
+              <!-- Dokumen / Peta Rute di Tangan antara Nelayan & Petugas -->
+              <rect x="131" y="156" width="28" height="22" rx="3" fill="#f8fafc" stroke="#00e5ff" stroke-width="1.5" />
+              <path d="M 136,172 Q 144,162 154,163" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 2" />
+              <circle cx="136" cy="172" r="2.2" fill="#0284c7" />
+              <circle cx="154" cy="163" r="2.2" fill="#ef4444" />
+            </g>
+      
+            <!-- Sorotan 05: Pengecekan Jeriken Bahan Bakar (BBM) di Atas Kapal -->
+            <g class="eh-act-5">
+              <circle cx="430" cy="200" r="44" fill="url(#ehSpotGrad)" />
+              <circle cx="430" cy="200" r="26" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4" />
+            </g>
+      
+            <!-- Sorotan 06: Pemindahan Kotak P3K dari Nelayan ke Atas Kapal -->
+            <g class="eh-act-6">
+              <circle cx="245" cy="175" r="48" fill="url(#ehSpotGrad)" />
+            </g>
+      
+            <!-- ===================================================== -->
+            <!-- KARAKTER 1: PETUGAS POLAIR (KIRI DI DERMAGA)          -->
+            <!-- ===================================================== -->
+            <g>
+              <!-- Kaki & Sepatu Dinas -->
+              <rect x="85" y="198" width="7" height="32" rx="2.5" fill="#0f172a" />
+              <rect x="97" y="198" width="7" height="32" rx="2.5" fill="#0f172a" />
+              <!-- Badan Seragam Polair -->
+              <rect x="81" y="158" width="27" height="42" rx="6" fill="#0a255c" stroke="#38bdf8" stroke-width="1.2" />
+              <!-- Lencana Polri di Dada -->
+              <circle cx="101" cy="169" r="3" fill="#ffd700" />
+              <!-- Lengan Kiri Memegang Papan Jalan / HT -->
+              <path d="M 81,166 L 70,182 L 82,184" fill="none" stroke="#0a255c" stroke-width="6" stroke-linecap="round" />
+              <rect x="65" y="172" width="13" height="17" rx="2" fill="#38bdf8" />
+              <!-- Lengan Kanan Memberi Arahan -->
+              <path class="eh-officer-arm" d="M 107,166 L 132,156" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+              <!-- Kepala & Topi Petugas Polair -->
+              <circle cx="94.5" cy="143" r="11.5" fill="#fde68a" />
+              <path d="M 80,137 L 109,137 L 105,127 L 84,127 Z" fill="#0a255c" />
+              <rect x="82" y="136" width="25" height="3" fill="#ffd700" />
+            </g>
+      
+            <!-- ===================================================== -->
+            <!-- KARAKTER 2: NELAYAN 1 / NAKHODA (TENGAH DI DERMAGA)   -->
+            <!-- ===================================================== -->
+            <g>
+              <!-- Kaki -->
+              <rect x="186" y="198" width="7" height="32" rx="2.5" fill="#1e293b" />
+              <rect x="198" y="198" width="7" height="32" rx="2.5" fill="#1e293b" />
+              <!-- Kaos Nelayan -->
+              <rect x="182" y="159" width="27" height="41" rx="6" fill="#0284c7" />
+              <!-- Jaket Pelampung Oranye (Menyala di Poin 01) -->
+              <g class="eh-vest-glow">
+                <rect x="183" y="160" width="25" height="32" rx="4" fill="#f97316" stroke="#fed7aa" stroke-width="1.2" />
+                <line x1="195.5" y1="160" x2="195.5" y2="192" stroke="#9a3412" stroke-width="1.5" />
+                <rect x="184" y="172" width="23" height="4" fill="#fde047" />
+              </g>
+              <!-- Lengan Nelayan -->
+              <path d="M 182,167 L 160,165" stroke="#fde68a" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M 209,167 L 226,174" stroke="#fde68a" stroke-width="5.5" stroke-linecap="round" />
+              <!-- Kepala & Topi Caping Nelayan -->
+              <g class="eh-fisherman-nod">
+                <circle cx="195.5" cy="144" r="11.5" fill="#fde68a" />
+                <polygon points="173,139 195.5,124 218,139" fill="#eab308" stroke="#fef08a" stroke-width="1.2" />
+              </g>
+            </g>
+      
+            <!-- ===================================================== -->
+            <!-- PERAHU NELAYAN & KARAKTER 3 (ABK DI ATAS KAPAL)       -->
+            <!-- ===================================================== -->
+            <g class="eh-boat-bob">
+              <!-- Tali Tambat ke Dermaga -->
+              <path d="M 244,223 Q 262,235 280,231" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 2" />
+      
+              <!-- KARAKTER 3: Nelayan 2 / ABK di Dek Kapal -->
+              <g>
+                <rect x="342" y="156" width="24" height="36" rx="5" fill="#0369a1" />
+                <!-- Jaket Pelampung ABK -->
+                <rect x="343" y="157" width="22" height="28" rx="3.5" fill="#f97316" />
+                <!-- Lengan Mengangkat Radio VHF -->
+                <path d="M 342,164 L 333,150" stroke="#fde68a" stroke-width="5" stroke-linecap="round" />
+                <!-- Perangkat Radio VHF di Tangan -->
+                <rect x="329" y="141" width="7" height="12" rx="1.5" fill="#0f172a" stroke="#00e5ff" stroke-width="1" />
+                <line x1="332.5" y1="141" x2="332.5" y2="132" stroke="#00e5ff" stroke-width="1.5" />
+                <!-- Kepala ABK -->
+                <circle cx="354" cy="142" r="10.5" fill="#fde68a" />
+                <path d="M 343,139 Q 354,129 365,139 Z" fill="#1e293b" />
+              </g>
+      
+              <!-- Jeriken Bahan Bakar (BBM) di Dek Belakang Kapal (Poin 05) -->
+              <g>
+                <rect x="418" y="188" width="24" height="28" rx="4" fill="#ef4444" stroke="#fecaca" stroke-width="1.2" />
+                <rect x="424" y="183" width="8" height="5" rx="1" fill="#facc15" />
+                <text x="430" y="206" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#ffffff"
+                  text-anchor="middle">BBM</text>
+              </g>
+      
+              <!-- Kanopi / Rumah Kemudi Kapal -->
+              <path d="M 372,226 L 382,190 L 412,190 L 420,226 Z" fill="#dbeafe" stroke="#00e5ff" stroke-width="1.4" />
+              <!-- Antena Radio Kapal -->
+              <line x1="397" y1="190" x2="397" y2="160" stroke="#00e5ff" stroke-width="2" />
+              <circle cx="397" cy="160" r="3.5" fill="#10b981" />
+      
+              <!-- Lambung Utama Perahu Nelayan -->
+              <path d="M 274,226 L 498,226 L 470,264 L 302,264 Z" fill="url(#ehHullGrad)" stroke="#00e5ff"
+                stroke-width="1.8" />
+              <line x1="280" y1="236" x2="490" y2="236" stroke="#38bdf8" stroke-width="2.2" />
+              <!-- Pelampung Cadangan di Sisi Lambung -->
+              <circle cx="446" cy="246" r="10" fill="none" stroke="#ff5722" stroke-width="4.5" />
+              <circle cx="446" cy="246" r="10" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-dasharray="5 9" />
+            </g>
+      
+            <!-- Kotak P3K Lengkap yang Dimuat ke Kapal (Poin 06) -->
+            <g class="eh-p3k-transfer">
+              <rect x="216" y="164" width="28" height="21" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1.8" />
+              <rect x="228" y="168" width="4" height="13" fill="#ef4444" />
+              <rect x="223.5" y="172.5" width="13" height="4" fill="#ef4444" />
+            </g>
+      
+            <!-- Ombak Lapis Depan -->
+            <path class="eh-wave-front" d="M -30,256 Q 40,246 110,256 T 250,256 T 390,256 T 590,256 L 590,360 L -30,360 Z"
+              fill="url(#ehWaterGrad)" />
+            <path class="eh-wave-front" d="M -30,256 Q 40,246 110,256 T 250,256 T 390,256 T 590,256" fill="none"
+              stroke="#00e5ff" stroke-width="2" opacity="0.8" />
+          </svg>
+      
+          <!-- Caption Dinamis 1 Baris Sesuai Aktivitas Manusia yang Sedang Berlangsung -->
+          <div class="edu-hud-bar">
+            <div class="edu-hud-item eh-cap-1">
+              <span class="edu-hud-badge">01/06</span>
+              <span>PAKAI &amp; PERIKSA JAKET PELAMPUNG</span>
+            </div>
+            <div class="edu-hud-item eh-cap-2">
+              <span class="edu-hud-badge">02/06</span>
+              <span>CEK PRAKIRAAN CUACA MARITIM BMKG</span>
+            </div>
+            <div class="edu-hud-item eh-cap-3">
+              <span class="edu-hud-badge">03/06</span>
+              <span>UJI ALAT KOMUNIKASI RADIO VHF</span>
+            </div>
+            <div class="edu-hud-item eh-cap-4">
+              <span class="edu-hud-badge">04/06</span>
+              <span>LAPORKAN RENCANA PELAYARAN</span>
+            </div>
+            <div class="edu-hud-item eh-cap-5">
+              <span class="edu-hud-badge">05/06</span>
+              <span>PASTIKAN CADANGAN BAHAN BAKAR CUKUP</span>
+            </div>
+            <div class="edu-hud-item eh-cap-6">
+              <span class="edu-hud-badge">06/06</span>
+              <span>SIAPKAN KOTAK P3K LENGKAP DI KAPAL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div> <!-- Pastikan tag penutup .edukasi-hero ini tetap ada --> <!-- Pastikan tag penutup .edukasi-hero ini tetap ada -->
+      </div> 
+      </div> 
+      </div>
+
+  <!-- Tips keselamatan -->
+  <div class="section-badge" style="margin-bottom:1.5rem;">⛵ Tips Keselamatan Berlayar</div>
+  <div class="edukasi-cards">
+  
+    <div class="edu-card reveal">
+      <span class="edu-card-icon">🦺</span>
+      <div class="edu-num">01</div>
+      <h3>Selalu Gunakan Jaket Pelampung</h3>
+      <p>Jaket pelampung wajib tersedia dan digunakan oleh awak kapal maupun penumpang saat berlayar, terutama pada perahu
+        terbuka atau kapal kecil.</p>
     </div>
-
-    <!-- Tips keselamatan -->
-    <div class="section-badge" style="margin-bottom:1.5rem;">⛵ Tips Keselamatan Berlayar</div>
-    <div class="edukasi-cards">
-
-      <div class="edu-card reveal">
-        <span class="edu-card-icon">🦺</span>
-        <div class="edu-num">01</div>
-        <h3>Selalu Gunakan Jaket Pelampung</h3>
-        <p>Jaket pelampung wajib dipakai oleh semua penumpang saat berlayar. Pastikan jaket dalam kondisi baik dan sesuai ukuran tubuh Anda.</p>
-      </div>
-
-      <div class="edu-card reveal">
-        <span class="edu-card-icon">🌤️</span>
-        <div class="edu-num">02</div>
-        <h3>Periksa Cuaca Sebelum Berlayar</h3>
-        <p>Selalu cek prakiraan cuaca BMKG sebelum melaut. Hindari berlayar saat peringatan gelombang tinggi atau cuaca ekstrem dikeluarkan.</p>
-      </div>
-
-      <div class="edu-card reveal">
-        <span class="edu-card-icon">📡</span>
-        <div class="edu-num">03</div>
-        <h3>Bawa Alat Komunikasi</h3>
-        <p>Bawa radio VHF atau telepon satelit. Pastikan baterai terisi penuh dan Anda tahu cara menggunakannya dalam keadaan darurat.</p>
-      </div>
-
-      <div class="edu-card reveal">
-        <span class="edu-card-icon">🗺️</span>
-        <div class="edu-num">04</div>
-        <h3>Laporkan Rencana Pelayaran</h3>
-        <p>Beritahu POLAIR atau keluarga tentang rute dan perkiraan waktu kembali sebelum berlayar. Ini memudahkan SAR jika terjadi kecelakaan.</p>
-      </div>
-
-      <div class="edu-card reveal">
-        <span class="edu-card-icon">⛽</span>
-        <div class="edu-num">05</div>
-        <h3>Pastikan Bahan Bakar Cukup</h3>
-        <p>Siapkan bahan bakar lebih dari perkiraan. Kelebihan BBM adalah jaminan keselamatan agar tidak terkatung-katung di tengah laut.</p>
-      </div>
-
-      <div class="edu-card reveal">
-        <span class="edu-card-icon">🏥</span>
-        <div class="edu-num">06</div>
-        <h3>Bawa Kotak P3K Lengkap</h3>
-        <p>Kotak P3K wajib dibawa setiap kali berlayar. Pelajari cara penanganan pertama luka, dehidrasi, dan hipotermia di laut.</p>
-      </div>
-
+  
+    <div class="edu-card reveal">
+      <span class="edu-card-icon">🌤️</span>
+      <div class="edu-num">02</div>
+      <h3>Periksa Cuaca Sebelum Berlayar</h3>
+      <p>Selalu cek prakiraan cuaca maritim BMKG sebelum melaut. Tunda keberangkatan saat peringatan gelombang tinggi atau
+        cuaca ekstrem dikeluarkan.</p>
     </div>
-
-    <!-- Regulasi -->
-    <div style="margin-top:4rem;" class="reveal">
-      <div class="section-badge" style="margin-bottom:1.5rem;">📋 Regulasi Perairan</div>
-      <ul class="regulasi-list">
-        <li>
-          <span class="reg-icon">📜</span>
-          <div class="reg-text">
-            <strong>UU No. 17 Tahun 2008 tentang Pelayaran</strong>
-            <span>Mengatur keselamatan pelayaran, pembangunan pelabuhan, dan perlindungan lingkungan maritim.</span>
-          </div>
-        </li>
-        <li>
-          <span class="reg-icon">⚓</span>
-          <div class="reg-text">
-            <strong>PP No. 51 Tahun 2002 tentang Perkapalan</strong>
-            <span>Persyaratan teknis kapal, kelaiklautan, dan keselamatan awak kapal di perairan Indonesia.</span>
-          </div>
-        </li>
-        <li>
-          <span class="reg-icon">🐟</span>
-          <div class="reg-text">
-            <strong>UU No. 45 Tahun 2009 tentang Perikanan</strong>
-            <span>Larangan penangkapan ikan ilegal (IUU fishing) dan ketentuan pengelolaan sumber daya ikan.</span>
-          </div>
-        </li>
-        <li>
-          <span class="reg-icon">🌊</span>
-          <div class="reg-text">
-            <strong>Perpres No. 178 Tahun 2014 tentang Badan Keamanan Laut</strong>
-            <span>Koordinasi pengamanan laut lintas instansi untuk menjaga kedaulatan dan keselamatan perairan nasional.</span>
-          </div>
-        </li>
-      </ul>
+  
+    <div class="edu-card reveal">
+      <span class="edu-card-icon">📡</span>
+      <div class="edu-num">03</div>
+      <h3>Bawa Alat Komunikasi</h3>
+      <p>Siapkan radio VHF maritim (pantau Channel 16) atau ponsel dengan cadangan daya penuh, dan pastikan Anda memahami
+        prosedur panggilan darurat.</p>
     </div>
+  
+    <div class="edu-card reveal">
+      <span class="edu-card-icon">🗺️</span>
+      <div class="edu-num">04</div>
+      <h3>Laporkan Rencana Pelayaran</h3>
+      <p>Informasikan rute tujuan dan perkiraan waktu kembali kepada petugas pelabuhan/Syahbandar, Pos POLAIR, atau
+        keluarga untuk mempermudah operasi SAR.</p>
+    </div>
+  
+    <div class="edu-card reveal">
+      <span class="edu-card-icon">⛽</span>
+      <div class="edu-num">05</div>
+      <h3>Pastikan Bahan Bakar Cukup</h3>
+      <p>Siapkan cadangan bahan bakar melebihi kebutuhan rute pelayaran sebagai antisipasi perubahan arus atau cuaca agar
+        kapal tidak terkatung-katung di laut.</p>
+    </div>
+  
+    <div class="edu-card reveal">
+      <span class="edu-card-icon">🏥</span>
+      <div class="edu-num">06</div>
+      <h3>Bawa Kotak P3K Lengkap</h3>
+      <p>Perlengkapan P3K wajib tersedia di atas kapal. Pahami langkah pertolongan pertama untuk luka, dehidrasi, dan
+        hipotermia selama di perairan.</p>
+    </div>
+  
   </div>
-</section>
-
+  
+  <!-- Regulasi -->
+  <div style="margin-top:4rem;" class="reveal">
+    <div class="section-badge" style="margin-bottom:1.5rem;">📋 Regulasi Perairan</div>
+    <ul class="regulasi-list">
+      <li>
+        <span class="reg-icon">📜</span>
+        <div class="reg-text">
+          <strong>UU No. 17 Tahun 2008 tentang Pelayaran (beserta perubahannya, terakhir UU No. 66 Tahun 2024)</strong>
+          <span>Mengatur kelaiklautan kapal, keselamatan dan keamanan pelayaran, kepelabuhanan, serta perlindungan
+            lingkungan maritim.</span>
+        </div>
+      </li>
+      <li>
+        <span class="reg-icon">⚓</span>
+        <div class="reg-text">
+          <strong>PP No. 31 Tahun 2021 tentang Penyelenggaraan Bidang Pelayaran</strong>
+          <span>Peraturan pelaksana terbaru pengganti PP No. 51 Tahun 2002 yang mengatur standar teknis perkapalan,
+            kenavigasian, dan keselamatan awak kapal.</span>
+        </div>
+      </li>
+      <li>
+        <span class="reg-icon">🐟</span>
+        <div class="reg-text">
+          <strong>UU No. 31 Tahun 2004 jo. UU No. 45 Tahun 2009 tentang Perikanan</strong>
+          <span>Mengatur pengelolaan sumber daya ikan, kepatuhan izin melaut, serta larangan penangkapan ikan ilegal (IUU
+            fishing) dan alat tangkap merusak.</span>
+        </div>
+      </li>
+      <li>
+        <span class="reg-icon">🛡️</span>
+        <div class="reg-text">
+          <strong>UU No. 2 Tahun 2002 tentang Polri &amp; Perpres No. 178 Tahun 2014</strong>
+          <span>Dasar kewenangan Polair dalam pemeliharaan kamtibmas serta penegakan hukum perairan, bersinergi dengan
+            Bakamla menjaga keamanan laut nasional.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  </div>
+  </section>
 
 <!-- ══════════════════════════════════════════════════════
      10. KONTAK
@@ -954,34 +1746,22 @@
       <div class="reveal-left">
         
         <div class="kontak-items">
-          <a class="kontak-item" href="tel:+62234201234">
+          <a class="kontak-item" id="publicKontakTelepon" href="tel:+62234201234">
             <div class="kontak-icon">📞</div>
             <div class="kontak-item-text">
-              <strong>Telepon Darurat</strong>
-              <span>(0234) 201234 — Siaga 24 Jam</span>
+              <strong>Telepon</strong>
+              <span id="publicKontakTeleponText">110 — Siaga 24 Jam</span>
             </div>
           </a>
-          <a class="kontak-item" href="tel:+62234205678">
-            <div class="kontak-icon">📟</div>
-            <div class="kontak-item-text">
-              <strong>Telepon Kantor</strong>
-              <span>(0234) 205678</span>
-            </div>
-          </a>
-          <a class="kontak-item" href="mailto:polair.indramayu@polri.go.id">
-            <div class="kontak-icon">📧</div>
-            <div class="kontak-item-text">
-              <strong>Email Resmi</strong>
-              <span>polair.indramayu@polri.go.id</span>
-            </div>
-          </a>
+          
           <div class="kontak-item" style="cursor:default">
             <div class="kontak-icon">📍</div>
             <div class="kontak-item-text">
               <strong>Alamat</strong>
-              <span>Jl. Raya Pantai Karangsong, Indramayu, Jawa Barat 45214</span>
+              <span id="publicKontakAlamat">M9V8+PVP, Karangsong, Kec. Indramayu, Kabupaten Indramayu, Jawa Barat</span>
             </div>
           </div>
+          
           <div class="kontak-item" style="cursor:default">
             <div class="kontak-icon">🕐</div>
             <div class="kontak-item-text">
@@ -1036,14 +1816,14 @@
 
         <div class="social-wrapper">
           <!-- Tombol Instagram -->
-          <a href="#" target="_blank" class="social-icon-btn ig" title="Instagram">
+          <a href="https://www.instagram.com/satpolair_polresindramayu?stkn=c3V2MG9yajc4YzN5" target="_blank" class="social-icon-btn ig" title="Instagram">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
               <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.036 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.487.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
             </svg>
           </a>
           
           <!-- Tombol Facebook -->
-          <a href="#" target="_blank" class="social-icon-btn fb" title="Facebook">
+          <a href="https://www.facebook.com/polair.indramayu?rdid=6GJBi4ElGZr7Wab8&share_url=https%253A%252F%252Fwww.facebook.com%252Fshare%252F1VqzNHEDi5%252F#" target="_blank" class="social-icon-btn fb" title="Facebook">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
               <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
             </svg>
@@ -1052,60 +1832,7 @@
         </div>
       </div>
 
-      <!-- Form -->
-      <div class="kontak-form reveal-right">
-        <h3>Kirim Pesan</h3>
-        <p>Untuk informasi, pengaduan, atau kerjasama. Kami akan merespons dalam 1×24 jam.</p>
-
-        <form id="kontakForm" onsubmit="submitForm(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="nama">Nama Lengkap *</label>
-              <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" required />
-            </div>
-            <div class="form-group">
-              <label for="telepon">No. Telepon</label>
-              <input type="tel" id="telepon" name="telepon" placeholder="08xx-xxxx-xxxx" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" placeholder="email@anda.com" required />
-          </div>
-
-          <div class="form-group">
-            <label for="kategori">Kategori Pesan</label>
-            <select id="kategori" name="kategori">
-              <option value="">Pilih kategori...</option>
-              <option value="laporan">🚨 Laporan Kejadian</option>
-              <option value="informasi">ℹ️ Permintaan Informasi</option>
-              <option value="pengaduan">📢 Pengaduan</option>
-              <option value="kerjasama">🤝 Kerjasama / Kemitraan</option>
-              <option value="lainnya">📝 Lainnya</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="pesan">Pesan *</label>
-            <textarea id="pesan" name="pesan" placeholder="Tulis pesan Anda di sini..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
-            📤 Kirim Pesan
-          </button>
-        </form>
-
-        <div id="formSuccess" style="display:none;text-align:center;padding:2rem;">
-          <div style="font-size:3rem">✅</div>
-          <h3 style="margin:1rem 0 0.5rem;color:var(--success)">Pesan Terkirim!</h3>
-          <p style="color:var(--text-muted);font-size:0.9rem">Terima kasih. Kami akan merespons dalam 1×24 jam.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
+      
 
 <!-- ══════════════════════════════════════════════════════
      FOOTER
@@ -1125,14 +1852,14 @@
         <div class="sosmed-row" style="margin-top:1rem">
           <div class="social-wrapper">
             <!-- Instagram -->
-            <a href="#" target="_blank" class="social-icon-btn ig" title="Instagram">
+            <a href="https://www.instagram.com/satpolair_polresindramayu?stkn=c3V2MG9yajc4YzN5" target="_blank" class="social-icon-btn ig" title="Instagram">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.036 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.487.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
               </svg>
             </a>
             
             <!-- Facebook -->
-            <a href="#" target="_blank" class="social-icon-btn fb" title="Facebook">
+            <a href="https://www.facebook.com/polair.indramayu?rdid=6GJBi4ElGZr7Wab8&share_url=https%253A%252F%252Fwww.facebook.com%252Fshare%252F1VqzNHEDi5%252F#" target="_blank" class="social-icon-btn fb" title="Facebook">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
               </svg>
@@ -1141,22 +1868,11 @@
         </div>
       </div>
 
-      <div class="footer-col">
-        <h4>Navigasi</h4>
-        <ul class="footer-links">
-          <li><a href="#beranda">Beranda</a></li>
-          <li><a href="#profil">Profil</a></li>
-          <li><a href="#armada">Armada</a></li>
-          <li><a href="#fasilitas">Fasilitas</a></li>
-          <li><a href="#kegiatan">Kegiatan</a></li>
-        </ul>
-      </div>
 
       <div class="footer-col">
         <h4>Informasi</h4>
         <ul class="footer-links">
           <li><a href="pages/pengaduan.html" style="color:#f87171;font-weight:600;">🚨 Lapor Darurat</a></li>
-          <li><a href="#galeri">Galeri</a></li>
           <li><a href="#wilayah">Wilayah Kerja</a></li>
           <li><a href="#edukasi">Edukasi</a></li>
           <li><a href="#kontak">Kontak</a></li>
@@ -1177,8 +1893,12 @@
 
     <div class="footer-bottom">
       <p>© 2026 POLAIR Polres Indramayu. Hak cipta dilindungi. | Satuan Polisi Air — <a href="https://www.polri.go.id" target="_blank">Polri.go.id</a></p>
-      <p>🔒 Website Resmi Pemerintah | <a href="#beranda">Kembali ke atas ↑</a></p>
-    </div>
+     <p>
+                <span><i class="fas fa-lock"></i> Website Resmi Pemerintah</span> | 
+                <a href="#top">Kembali ke atas &uarr;</a>
+
+      </p>
+        </div>
   </div>
 </footer>
 
@@ -1195,7 +1915,6 @@
 <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button>
 
 
-<script src="assets/js/db.js"></script>
 <script src="assets/js/script.js"></script>
 <script>
 window.addEventListener('load', function() {
@@ -1292,6 +2011,311 @@ window.addEventListener('load', function() {
     container.innerHTML = html;
   }, 300);
 });
+</script>
+<!-- POLESAN LANGIT BERBINTANG & ANIMASI AIR DOK KAPAL (#alut) -->
+<style>
+  .alut-dock-enhanced {
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(180deg, #020817 0%, #05173d 54%, #082a68 100%) !important;
+  }
+
+  /* Pastikan ilustrasi kapal & badge tetap utuh di atas lapisan langit */
+  .alut-dock-enhanced>svg:not(.alut-wave-svg) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .alut-dock-enhanced>span,
+  .alut-dock-enhanced>div:not(.alut-night-sky):not(.alut-water-back):not(.alut-water-front) {
+    z-index: 4;
+  }
+
+  /* 1. Lapisan Langit Malam Berbintang */
+  .alut-night-sky {
+    position: absolute;
+    inset: 0 0 22% 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Pendar lembut cakrawala malam */
+  .alut-night-sky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.14), transparent 45%),
+      radial-gradient(circle at 82% 18%, rgba(0, 229, 255, 0.12), transparent 40%);
+  }
+
+  /* Bintang kecil padat */
+  .alut-stars-sm {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 14px 18px, rgba(255, 255, 255, 0.9), transparent),
+      radial-gradient(1px 1px at 42px 54px, rgba(186, 230, 253, 0.85), transparent),
+      radial-gradient(1px 1px at 78px 26px, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(1px 1px at 112px 68px, rgba(125, 211, 252, 0.9), transparent),
+      radial-gradient(1px 1px at 146px 34px, rgba(255, 255, 255, 0.85), transparent),
+      radial-gradient(1px 1px at 176px 76px, rgba(224, 242, 254, 0.8), transparent);
+    background-size: 190px 95px;
+    animation: alutTwinkleA 3.6s ease-in-out infinite alternate;
+  }
+
+  /* Bintang sedang berkelip bergantian */
+  .alut-stars-md {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 28px 32px, #ffffff, transparent),
+      radial-gradient(1.5px 1.5px at 94px 16px, #7dd3fc, transparent),
+      radial-gradient(1.6px 1.6px at 152px 58px, #ffffff, transparent),
+      radial-gradient(1.4px 1.4px at 210px 28px, #bae6fd, transparent);
+    background-size: 240px 110px;
+    animation: alutTwinkleB 4.8s ease-in-out infinite alternate;
+  }
+
+  /* Bintang terang berbinar */
+  .alut-stars-lg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 56px 24px, #e0f7ff, transparent),
+      radial-gradient(2.2px 2.2px at 188px 44px, #00e5ff, transparent),
+      radial-gradient(2px 2px at 290px 20px, #ffffff, transparent);
+    background-size: 320px 120px;
+    animation: alutTwinkleC 2.9s ease-in-out infinite alternate;
+  }
+
+  /* Bintang jatuh halus sesekali */
+  .alut-shooting-star {
+    position: absolute;
+    top: 16%;
+    left: 65%;
+    width: 46px;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0), rgba(255, 255, 255, 0.95));
+    border-radius: 999px;
+    transform: rotate(-24deg);
+    opacity: 0;
+    animation: alutMeteor 9s ease-in-out infinite;
+  }
+
+  /* 2. Animasi Air Dok Kapal (Lapis Belakang & Lapis Depan) */
+  .alut-water-back {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 27%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .alut-water-front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .alut-wave-track-back {
+    width: 200%;
+    height: 100%;
+    animation: alutWaveDriftLeft 7.5s linear infinite;
+  }
+
+  .alut-wave-track-front {
+    width: 200%;
+    height: 100%;
+    animation: alutWaveDriftRight 5.2s linear infinite;
+  }
+
+  .alut-wave-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Pantulan riak air halus di permukaan dok */
+  .alut-water-shimmer {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 24%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.55), transparent);
+    animation: alutShimmer 3.2s ease-in-out infinite;
+  }
+
+  @keyframes alutTwinkleA {
+    0% {
+      opacity: 0.45;
+    }
+
+    100% {
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes alutTwinkleB {
+    0% {
+      opacity: 0.9;
+    }
+
+    100% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes alutTwinkleC {
+    0% {
+      opacity: 0.4;
+      transform: scale(0.95);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+  }
+
+  @keyframes alutMeteor {
+
+    0%,
+    78% {
+      opacity: 0;
+      transform: translate(0, 0) rotate(-24deg);
+    }
+
+    82% {
+      opacity: 0.95;
+    }
+
+    90%,
+    100% {
+      opacity: 0;
+      transform: translate(-95px, 42px) rotate(-24deg);
+    }
+  }
+
+  @keyframes alutWaveDriftLeft {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes alutWaveDriftRight {
+    0% {
+      transform: translateX(-50%);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes alutShimmer {
+
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scaleX(0.88);
+    }
+
+    50% {
+      opacity: 0.85;
+      transform: scaleX(1.04);
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    function pasangEfekDokKapal() {
+      // Cari semua elemen SVG di halaman yang berada di dalam kartu kapal
+      document.querySelectorAll("svg").forEach((shipSvg, idx) => {
+        const dock = shipSvg.parentElement;
+        const card = dock ? dock.parentElement : null;
+        if (!dock || !card || dock.classList.contains("alut-dock-enhanced")) return;
+
+        // Pastikan ini benar-benar kartu C8, C2, atau Rubber Boat
+        const teksKartu = card.innerText || "";
+        if (!teksKartu.includes("KAPAL PATROLI") && !teksKartu.includes("RIGID HULL INFLATABLE BOAT")) {
+          return;
+        }
+
+        dock.classList.add("alut-dock-enhanced");
+
+        // 1. Langit Malam Berbintang
+        const sky = document.createElement("div");
+        sky.className = "alut-night-sky";
+        sky.innerHTML = `
+          <div class="alut-stars-sm"></div>
+          <div class="alut-stars-md"></div>
+          <div class="alut-stars-lg"></div>
+          <div class="alut-shooting-star" style="animation-delay: ${idx * 2.8}s;"></div>
+        `;
+
+        // 2. Air Laut Lapis Belakang
+        const waterBack = document.createElement("div");
+        waterBack.className = "alut-water-back";
+        waterBack.innerHTML = `
+          <div class="alut-wave-track-back">
+            <svg class="alut-wave-svg" viewBox="0 0 800 60" preserveAspectRatio="none">
+              <path d="M 0,14 Q 50,5 100,14 T 200,14 T 300,14 T 400,14 T 500,14 T 600,14 T 700,14 T 800,14 L 800,60 L 0,60 Z"
+                    fill="rgba(4, 34, 88, 0.78)"/>
+            </svg>
+          </div>
+        `;
+
+        // 3. Air Laut Lapis Depan
+        const waterFront = document.createElement("div");
+        waterFront.className = "alut-water-front";
+        const gradId = "alutDockWaterGrad_" + idx;
+        waterFront.innerHTML = `
+          <div class="alut-water-shimmer"></div>
+          <div class="alut-wave-track-front">
+            <svg class="alut-wave-svg" viewBox="0 0 800 60" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.56"/>
+                  <stop offset="55%" stop-color="#042463" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#02102e" stop-opacity="0.98"/>
+                </linearGradient>
+              </defs>
+              <path d="M 0,15 Q 50,8 100,15 T 200,15 T 300,15 T 400,15 T 500,15 T 600,15 T 700,15 T 800,15 L 800,60 L 0,60 Z"
+                    fill="url(#${gradId})"/>
+              <path d="M 0,15 Q 50,8 100,15 T 200,15 T 300,15 T 400,15 T 500,15 T 600,15 T 700,15 T 800,15"
+                    fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-opacity="0.72"/>
+            </svg>
+          </div>
+        `;
+
+        dock.insertBefore(sky, shipSvg);
+        dock.insertBefore(waterBack, shipSvg);
+        dock.appendChild(waterFront);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", pasangEfekDokKapal);
+    } else {
+      pasangEfekDokKapal();
+    }
+  })();
 </script>
 </body>
 </html>
